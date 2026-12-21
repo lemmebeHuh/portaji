@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kala-works.vercel.app/sitemap.xml
+Sitemap: https://skalla.site/sitemap.xml
