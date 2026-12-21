@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sang Kala Aji | Professional Portfolio</title>
-<meta name="claude:search" content="Personal website and portfolio of Sang Kala Aji (Kala), a web developer and content creator. A calm homepage over a soft animated fog background, with selected work shown as swipeable galleries that open in a viewer, an experience and skills block, a list of social profiles, and a sun and moon button that switches between light and dark mode with a circular reveal. Similar to a personal portfolio or link-in-bio site.">
+<meta name="claude:search" content="Personal website and portfolio of Sang Kala Aji (Kala), a web developer and content creator. A calm homepage over a soft animated fog background, with selected work shown as swipeable galleries that open in a viewer, an experience and skills block, a list of social profiles, a name that flips through mixed typefaces on hover, and a sun and moon button that switches between light and dark mode with a circular reveal. Similar to a personal portfolio or link-in-bio site.">
 
 <!-- SEO Meta Tags -->
 <meta name="description" content="Professional Portfolio of Sang Kala Aji. I Code Websites and Create Content. Membangun jembatan antara narasi visual yang memikat dan solusi digital yang fungsional.">
@@ -32,6 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik+Mono+One&family=Playfair+Display:ital,wght@1,800&text=KAL.&display=swap">
 <style>
 :root{
   color-scheme:light dark;
@@ -96,7 +97,23 @@ nav .wrap{display:flex;align-items:center;gap:8px;height:60px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,6vw,80px);align-items:center;width:100%}
 .hi{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 14px}
 h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(64px,10vw,128px);line-height:.88;letter-spacing:-.005em;margin:0}
-h1 em{font-style:normal;color:var(--accent)}
+h1 em{font-style:normal;color:var(--accent);display:inline-block;margin-left:.06em;cursor:default;outline-offset:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.l{position:relative;display:inline-block;transition:transform .35s cubic-bezier(.3,.7,.2,1),color .2s}
+.l::after{content:attr(data-l);position:absolute;left:50%;top:52%;translate:-50% -50%;opacity:0;font-family:var(--ff,inherit);font-style:var(--st,normal);font-weight:var(--fw,400);font-size:var(--fs,1em);line-height:1;color:var(--accent);-webkit-text-stroke:var(--stroke,0) var(--accent);white-space:nowrap;transition:opacity .12s}
+.l.alt{color:transparent;transform:translateY(-.04em) rotate(var(--rot,0deg))}
+.l.alt::after{opacity:1}
+.f1{--ff:"Press Start 2P";--fs:.5em;--rot:-4deg}
+.f2{--ff:"Playfair Display";--st:italic;--fw:800;--fs:.84em;--rot:3deg}
+.f3{--ff:"Rubik Mono One";--fs:.7em;--rot:-2deg}
+.f4{--stroke:2px;--rot:4deg}
+.f4::after{color:transparent}
+.hero{position:relative}
+.cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:26px;height:42px;border:1.5px solid var(--line);border-radius:14px;display:grid;justify-items:center;padding-top:8px}
+.cue span{width:3px;height:8px;border-radius:2px;background:var(--ink);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(-2px)}40%{opacity:1}80%{opacity:0;transform:translateY(12px)}100%{opacity:0}}
+.btn svg.li{width:16px;height:16px}
+.btn:hover svg.li{transform:none}
 .role{font-size:clamp(18px,2.2vw,24px);font-weight:500;margin:20px 0 0;line-height:1.35}
 .swap{position:relative;display:inline-grid;vertical-align:bottom;overflow:hidden;color:var(--accent)}
 .swap span{grid-area:1/1;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .55s}
@@ -258,16 +275,18 @@ footer a:hover{color:var(--ink)}
 }
 @media (max-width:720px){
   section{padding:48px 0}
-  .hero{min-height:auto;padding:84px 0 32px}
-  .hero .wrap{grid-template-columns:1fr;gap:24px}
-  .photo{order:-1;justify-self:start;max-width:none}
-  .card{aspect-ratio:auto;height:min(52vw,240px);width:100%;border-radius:18px}
-  .card img{object-position:50% 36%}
-  h1{font-size:clamp(52px,15vw,72px)}
-  .role{font-size:18px;margin-top:14px}
-  .desc{font-size:14px}
-  .cta{margin-top:20px}
-  .btn{height:40px;padding:0 16px;font-size:13px}
+  .hero{min-height:100svh;padding:72px 0 84px;align-items:stretch}
+  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:22px}
+  .photo{order:-1;flex:1 1 auto;display:flex;max-width:none;min-height:0}
+  .card{flex:1;aspect-ratio:auto;width:100%;min-height:220px;max-height:440px;border-radius:20px}
+  .card img{position:absolute;inset:0;object-position:50% 30%}
+  .hi{margin-bottom:8px}
+  h1{font-size:clamp(54px,16vw,76px)}
+  .role{font-size:18px;margin-top:10px}
+  .desc{display:none}
+  .cta{display:grid;grid-template-columns:1fr 1fr;margin-top:22px}
+  .btn{justify-content:center;height:46px;padding:0 14px;font-size:14px}
+  .cue{bottom:20px}
   #menu a{padding:6px 10px;font-size:12.5px}
   .head{margin-bottom:20px}
   .strip{--col:38vw;margin:0 calc(-1 * clamp(18px,4vw,40px));padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px);scroll-padding:0 clamp(18px,4vw,40px)}
@@ -316,13 +335,13 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div>
       <p class="hi rv">Sang Kala Aji</p>
-      <h1 class="rv">Hi, I'm <em>Kala.</em></h1>
+      <h1 class="rv">Hi, I'm <em id="kala" tabindex="0"><span class="sr">Kala.</span><span aria-hidden="true"><span class="l" data-l="K">K</span><span class="l" data-l="A">A</span><span class="l" data-l="L">L</span><span class="l" data-l="A">A</span><span class="l" data-l=".">.</span></span></em></h1>
       <p class="role rv">I <span class="swap" id="swap"><span class="on">code websites</span><span>create content</span><span>build interfaces</span><span>tell stories</span></span></p>
       <p class="desc rv">Membangun jembatan antara narasi visual yang memikat dan solusi digital yang fungsional.</p>
       <div class="cta rv">
         <a class="btn main" href="#work">Lihat karya
           <svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-        <a class="btn" href="https://wa.me/6285795603927" target="_blank" rel="noopener">Connect</a>
+        <a class="btn" href="https://linkedin.com/in/sangkalaaji" target="_blank" rel="noopener"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9v9M6 6v.01M10 18v-5a3 3 0 0 1 6 0v5M10 9v9"/></svg>Connect</a>
       </div>
     </div>
     <div class="photo rv">
@@ -331,6 +350,7 @@ footer a:hover{color:var(--ink)}
       </div>
     </div>
   </div>
+  <a class="cue" href="#work" aria-label="Scroll ke karya"><span></span></a>
 </header>
 
 <section id="work">
@@ -666,6 +686,29 @@ footer a:hover{color:var(--ink)}
     const a = Math.atan2(e.clientY - cy, e.clientX - cx), k = Math.min(Math.hypot(e.clientX - cx, e.clientY - cy) / 150, 1);
     p.style.transform = `translate(${Math.cos(a) * b.width * .22 * k}px,${Math.sin(a) * b.height * .22 * k}px)`;
   }), {passive: true});
+
+  // "Kala" hover: letters flip through the old portfolio's mixed typefaces, then settle
+  const kala = document.getElementById('kala'), letters = [...kala.querySelectorAll('.l')];
+  const fonts = ['f1', 'f2', 'f3', 'f4'], final = ['f2', 'f1', 'f4', 'f3', 'f2'];
+  let ktimers = [], kOn = false;
+  const setF = (el, f) => { el.classList.remove(...fonts); if (f) el.classList.add(f, 'alt'); else el.classList.remove('alt'); };
+  const clearK = () => { ktimers.forEach(clearTimeout); ktimers = []; };
+  const kalaIn = () => {
+    if (kOn) return; kOn = true; clearK();
+    letters.forEach((el, i) => {
+      for (let k = 0; k < (reduce ? 0 : 4); k++) ktimers.push(setTimeout(() => setF(el, fonts[(i + k) % 4]), i * 60 + k * 85));
+      ktimers.push(setTimeout(() => setF(el, final[i]), i * 60 + (reduce ? 0 : 4 * 85)));
+    });
+  };
+  const kalaOut = () => {
+    if (!kOn) return; kOn = false; clearK();
+    letters.forEach((el, i) => ktimers.push(setTimeout(() => setF(el, null), reduce ? 0 : i * 50)));
+  };
+  kala.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') kalaIn(); });
+  kala.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') kalaOut(); });
+  kala.addEventListener('focus', () => { if (kala.matches(':focus-visible')) kalaIn(); });
+  kala.addEventListener('blur', kalaOut);
+  kala.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') kOn ? kalaOut() : kalaIn(); });
 
   // Rotating role
   const words = [...document.querySelectorAll('#swap span')];
