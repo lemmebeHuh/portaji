@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sang Kala Aji | Professional Portfolio</title>
-<meta name="claude:search" content="Personal website and portfolio of Sang Kala Aji (Kala), a web developer and content creator. A calm homepage over a soft animated fog background, with selected work shown as swipeable galleries that open in a viewer, an experience and skills block, a list of social profiles, a name that turns italic on hover, a tilted portrait card that swaps to a cutout on a flat blue ground, a dark floating pill menu, and a sun and moon button that switches between light and dark mode with a circular reveal. Similar to a personal portfolio or link-in-bio site.">
+<meta name="claude:search" content="Personal website and portfolio of Sang Kala Aji (Kalla), a web developer and content creator. A calm homepage over a soft animated fog background, with selected work shown as swipeable galleries that open in a viewer, an experience and skills block, a list of social profiles, a name that turns italic on hover, a tilted portrait card, a dark floating pill menu, and a sun and moon button that switches between light and dark mode with a circular reveal. Similar to a personal portfolio or link-in-bio site.">
 
 <!-- SEO Meta Tags -->
 <meta name="description" content="Professional Portfolio of Sang Kala Aji. I Code Websites and Create Content. Membangun jembatan antara narasi visual yang memikat dan solusi digital yang fungsional.">
@@ -15,18 +15,22 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kala-works.vercel.app/">
 <meta property="og:title" content="Sang Kala Aji | Professional Portfolio">
-<meta property="og:description" content="Hi, I'm Kala. I Code Websites and Create Content. Explore my professional portfolio.">
+<meta property="og:description" content="Hi, I'm Kalla. I Code Websites and Create Content. Explore my professional portfolio.">
 <meta property="og:image" content="https://kala-works.vercel.app/AjiS.jpg">
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:url" content="https://kala-works.vercel.app/">
 <meta property="twitter:title" content="Sang Kala Aji | Professional Portfolio">
-<meta property="twitter:description" content="Hi, I'm Kala. I Code Websites and Create Content. Explore my professional portfolio.">
+<meta property="twitter:description" content="Hi, I'm Kalla. I Code Websites and Create Content. Explore my professional portfolio.">
 <meta property="twitter:image" content="https://kala-works.vercel.app/AjiS.jpg">
 
+<meta name="color-scheme" content="light dark">
 <script>
-  try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+  // Always pin an explicit theme so in-app browsers with "auto dark" can't invert the light page.
+  (() => { let t; try { t = localStorage.getItem('theme'); } catch {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t; })();
 </script>
 <link rel="icon" href="sasas.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,22 +38,33 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
+  /* Both schemes are declared supported, so in-app browsers with "auto dark" leave the page alone;
+     the palette itself is picked by data-theme, which the head script always sets. */
   color-scheme:light dark;
-  --bg:light-dark(#f4f5f7,#0c0d10);
-  --ink:light-dark(#0b0c0e,#f1f2f4);
-  --muted:light-dark(#4b5260,#a3a9b4);
-  --soft:light-dark(#8e95a1,#5f6672);
-  --line:light-dark(rgba(11,12,14,.12),rgba(241,242,244,.12));
-  --glass:light-dark(rgba(255,255,255,.82),rgba(24,25,30,.6));
-  --tile:light-dark(#e3e5e9,#1b1d22);
-  --accent:light-dark(#1f2ed6,#7f8bff);
-  --navbg:light-dark(#141416,#1d1f25);
+  --bg:#f4f5f7;
+  --ink:#08090b;
+  --muted:#2c323c;
+  --soft:#555c68;
+  --line:rgba(11,12,14,.12);
+  --glass:rgba(255,255,255,.82);
+  --tile:#e3e5e9;
+  --accent:#1f2ed6;
+  --navbg:#141416;
   --fog-opacity:.8;
 }
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--fog-opacity:.7}}
-:root[data-theme=dark]{--fog-opacity:.7}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0c0d10;
+  --ink:#f6f7f9;
+  --muted:#ccd1d9;
+  --soft:#9ea5b1;
+  --line:rgba(241,242,244,.12);
+  --glass:rgba(24,25,30,.6);
+  --tile:#1b1d22;
+  --accent:#7f8bff;
+  --navbg:#1d1f25;
+  --fog-opacity:.7;
+}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -72,7 +87,7 @@ nav{position:fixed;top:14px;left:0;right:0;z-index:10;display:flex;justify-conte
 .logo:hover{transform:rotate(-8deg)}
 .logo img{height:21px;width:auto}
 #menu{display:flex;gap:2px;list-style:none;margin:0;padding:0}
-#menu a{display:block;padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:500;color:rgba(241,242,244,.7);transition:color .2s,background .2s}
+#menu a{display:block;padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:500;color:rgba(241,242,244,.85);transition:color .2s,background .2s}
 #menu a:hover{color:#fff}
 #menu a.on{color:#fff;background:rgba(255,255,255,.1)}
 .lets{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;margin-left:12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:600;color:#fff;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
@@ -118,18 +133,14 @@ h1 em{font-style:normal;display:inline-block;cursor:default;outline-offset:6px}
 .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.main:hover svg.down{transform:translateY(2px)}
 .btn:not(.main):hover{border-color:var(--ink)}
-.btn svg.li{width:16px;height:16px}
+.btn svg.li{width:15px;height:15px;color:#0a66c2}
+[data-theme=dark] .btn svg.li{color:#4c9be8}
 .btn:hover svg.li{transform:none}
 
 .photo{justify-self:end;width:100%;max-width:340px;padding:12px}
-.card{position:relative;aspect-ratio:1/1.06;border-radius:24px;overflow:hidden;background:#17130f;cursor:pointer;isolation:isolate;transform:rotate(4deg);box-shadow:0 44px 70px -34px rgba(15,20,40,.55),0 14px 26px -14px rgba(15,20,40,.3);transition:transform .6s cubic-bezier(.3,.7,.2,1),box-shadow .6s}
-.card:hover,.card.on,.card:focus-visible{transform:rotate(0) scale(1.02)}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .45s ease}
-.card::before{content:"";position:absolute;inset:0;z-index:1;background:var(--accent);clip-path:circle(0% at 50% 100%);transition:clip-path .6s cubic-bezier(.3,.7,.2,1)}
-.card .cut{z-index:2;opacity:0;transform:translateY(6%) scale(1.02)}
-.card:hover::before,.card.on::before,.card:focus-visible::before{clip-path:circle(150% at 50% 100%)}
-.card:hover .cut,.card.on .cut,.card:focus-visible .cut{opacity:1;transform:translateY(0) scale(1.06)}
-.card:hover .orig,.card.on .orig{transform:scale(1.04)}
+.card{position:relative;aspect-ratio:1/1.06;border-radius:24px;overflow:hidden;background:#17130f;transform:rotate(4deg);box-shadow:0 44px 70px -34px rgba(15,20,40,.55),0 14px 26px -14px rgba(15,20,40,.3);transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.card:hover{transform:rotate(0) scale(1.02)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
 
 /* Section heads */
 section{padding:clamp(56px,8vw,96px) 0}
@@ -206,9 +217,9 @@ dd{margin:0;font-weight:500}
 .row{position:relative;display:flex;align-items:center;gap:14px;padding:16px 12px;border-radius:12px;margin:4px -12px;overflow:hidden;isolation:isolate}
 .row::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(160px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),var(--glass);opacity:0;transition:opacity .3s}
 .row:hover::before,.row:focus-visible::before{opacity:1}
-.ico{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);transition:background .25s,color .25s,border-color .25s}
-.ico svg{width:17px;height:17px}
-.row:hover .ico{background:var(--accent);border-color:var(--accent);color:#fff}
+.ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--ink);color:var(--bg);transition:background .3s,color .3s,transform .3s cubic-bezier(.3,.7,.2,1)}
+.ico svg{width:19px;height:19px}
+.row:hover .ico,.row:focus-visible .ico{background:var(--brand);color:#fff;transform:rotate(-6deg) scale(1.05)}
 .txt{flex:1;display:flex;flex-direction:column;line-height:1.3}
 .txt b{font-weight:600;font-size:15px}
 .txt small{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
@@ -277,7 +288,7 @@ footer img{height:24px;width:auto}
   section{padding:48px 0}
   .hero{padding:88px 0 36px}
   .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:24px}
-  .photo{order:-1;justify-self:auto;width:min(38vw,156px);max-width:none;padding:6px 0 0 6px}
+  .photo{order:-1;align-self:center;justify-self:auto;width:min(40vw,164px);max-width:none;padding:6px 0 0}
   .lead .more{display:none}
   .card{border-radius:20px}
   h1{font-size:clamp(32px,9.2vw,42px)}
@@ -292,8 +303,8 @@ footer img{height:24px;width:auto}
   .strip.wide{--col:62vw}
   .it{border-radius:12px}
   .row{padding:12px;gap:12px}
-  .ico{width:32px;height:32px;border-radius:9px}
-  .ico svg{width:15px;height:15px}
+  .ico{width:38px;height:38px;border-radius:11px}
+  .ico svg{width:17px;height:17px}
   .txt b{font-size:14px}
   .txt small{font-size:12px}
   .eye{width:34px;height:46px}.pupil{width:14px;height:19px}
@@ -335,19 +346,18 @@ footer img{height:24px;width:auto}
   <div class="wrap">
     <div>
       <p class="eyebrow rv">About me</p>
-      <h1 class="rv">Hi, I'm <em id="kala" tabindex="0"><span class="k">Kala</span></em>. <span class="soft">I code websites &amp; create content.</span></h1>
+      <h1 class="rv">Hi, I'm <em id="kala" tabindex="0"><span class="k">Kalla</span></em>. <span class="soft">I code websites &amp; create content.</span></h1>
       <p class="lead rv">Mahasiswa Sistem Informasi di Bandung yang memadukan logika pengembangan web dengan estetika desain grafis.<span class="more"> Membangun jembatan antara narasi visual yang memikat dan solusi digital yang fungsional.</span></p>
       <ul class="chips rv"><li>Web Development</li><li>Graphic Design</li><li>Video Editing</li><li>Content Creation</li><li>Social Media</li></ul>
       <div class="cta rv">
         <a class="btn main" href="#work">Lihat karya
           <svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-        <a class="btn" href="https://linkedin.com/in/sangkalaaji" target="_blank" rel="noopener"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9v9M6 6v.01M10 18v-5a3 3 0 0 1 6 0v5M10 9v9"/></svg>Connect</a>
+        <a class="btn" href="https://linkedin.com/in/sangkalaaji" target="_blank" rel="noopener"><svg class="li" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>Connect</a>
       </div>
     </div>
     <div class="photo rv">
-      <div class="card" id="card" tabindex="0" aria-label="Foto profil Sang Kala Aji">
-        <img class="orig" src="1profileajipro.png" alt="Foto profil Sang Kala Aji" width="928" height="1152">
-        <img class="cut" src="profile-cutout.webp" alt="" width="928" height="1152" loading="lazy">
+      <div class="card">
+        <img src="1profileajipro.png" alt="Foto profil Sang Kala Aji" width="928" height="1152">
       </div>
     </div>
   </div>
@@ -625,15 +635,18 @@ footer img{height:24px;width:auto}
   });
 
   // Links
+  // Brand glyphs (Simple Icons, CC0)
   const icons = {
-    linkedin:'<path d="M6 9v9M6 6v.01M10 18v-5a3 3 0 0 1 6 0v5M10 9v9" />',
-    github:'<path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
-    medium:'<circle cx="7" cy="12" r="4"/><ellipse cx="15.5" cy="12" rx="2" ry="4"/><path d="M21 8v8"/>',
-    youtube:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z"/>',
-    instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>',
-    mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
-    strava:'<path d="m4 14 6-11 6 11M10 14l4 7 4-7"/>'
+    linkedin:'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z',
+    github:'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
+    medium:'M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z',
+    youtube:'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
+    instagram:'M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z',
+    strava:'M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169',
+    mail:'M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z'
   };
+  const brand = {linkedin:'#0a66c2', github:'#24292f', medium:'#111', youtube:'#ff0000', instagram:'#e1306c', strava:'#fc4c02', mail:'#ea4335'};
+  const glyph = k => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
   const links = [
     {name:'LinkedIn', sub:'in/sangkalaaji', href:'https://linkedin.com/in/sangkalaaji', i:'linkedin'},
     {name:'GitHub', sub:'lemmebeHuh', href:'https://github.com/lemmebeHuh', i:'github'},
@@ -644,7 +657,7 @@ footer img{height:24px;width:auto}
     {name:'Email', sub:'sangkalaaji98@gmail.com', href:'mailto:sangkalaaji98@gmail.com', i:'mail', copy:true}
   ];
   document.getElementById('links').innerHTML = links.map(l => `<li class="rv"><a class="row" href="${l.href}"${l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>
-    <span class="ico">${svg(icons[l.i])}</span>
+    <span class="ico" style="--brand:${brand[l.i]}">${glyph(l.i)}</span>
     <span class="txt"><b>${l.name}</b><small>${l.sub}</small></span>
     ${l.copy ? '' : svg('<path d="M7 17 17 7M8 7h9v9"/>', 'go')}
   </a>${l.copy ? `<button class="copy" type="button" data-copy="${l.sub}">Salin</button>` : ''}</li>`).join('');
@@ -674,11 +687,9 @@ footer img{height:24px;width:auto}
     p.style.transform = `translate(${Math.cos(a) * b.width * .22 * k}px,${Math.sin(a) * b.height * .22 * k}px)`;
   }), {passive: true});
 
-  // "Kala" turns italic on hover; on touch, a tap toggles it. The portrait does the same with its cutout.
-  const kala = document.getElementById('kala'), card = document.getElementById('card');
+  // "Kalla" turns italic on hover; on touch, a tap toggles it.
+  const kala = document.getElementById('kala');
   kala.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') kala.classList.toggle('on'); });
-  card.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') card.classList.toggle('on'); });
-  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('on'); } });
 
   // Reveal on scroll
   const io = new IntersectionObserver(es => es.forEach((e, i) => {
@@ -689,14 +700,15 @@ footer img{height:24px;width:auto}
   // Theme toggle with circular reveal
   const root = document.documentElement, themeBtn = document.getElementById('theme');
   const sysDark = matchMedia('(prefers-color-scheme: dark)');
-  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches;
+  const isDark = () => root.dataset.theme === 'dark';
+  const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
   const syncTheme = () => {
     const d = isDark();
     root.classList.toggle('is-dark', d);
     themeBtn.setAttribute('aria-label', d ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
   };
   syncTheme();
-  sysDark.addEventListener('change', syncTheme);
+  sysDark.addEventListener('change', e => { if (!saved()) root.dataset.theme = e.matches ? 'dark' : 'light'; });
   new MutationObserver(syncTheme).observe(root, {attributes: true, attributeFilter: ['data-theme']});
   themeBtn.addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';
