@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sang Kala Aji | Professional Portfolio</title>
-<meta name="claude:search" content="Personal website and portfolio of Sang Kala Aji (Kala), a web developer and content creator. A calm homepage over a soft animated fog background, with selected work shown as swipeable galleries that open in a viewer, an experience and skills block, a list of social profiles, a name that flips through mixed typefaces on hover, and a sun and moon button that switches between light and dark mode with a circular reveal. Similar to a personal portfolio or link-in-bio site.">
+<meta name="claude:search" content="Personal website and portfolio of Sang Kala Aji (Kala), a web developer and content creator. A calm homepage over a soft animated fog background, with selected work shown as swipeable galleries that open in a viewer, an experience and skills block, a list of social profiles, a name that turns italic on hover, a portrait that swaps to a cutout on a flat blue ground, and a sun and moon button that switches between light and dark mode with a circular reveal. Similar to a personal portfolio or link-in-bio site.">
 
 <!-- SEO Meta Tags -->
 <meta name="description" content="Professional Portfolio of Sang Kala Aji. I Code Websites and Create Content. Membangun jembatan antara narasi visual yang memikat dan solusi digital yang fungsional.">
@@ -32,7 +32,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik+Mono+One&family=Playfair+Display:ital,wght@1,800&text=KAL.&display=swap">
 <style>
 :root{
   color-scheme:light dark;
@@ -44,7 +43,7 @@
   --tile:light-dark(#dcd7ce,#1c1c20);
   --accent:light-dark(#1f2ed6,#7f8bff);
   --display:"Big Shoulders Display","Arial Narrow",sans-serif;
-  --fog-opacity:.5;
+  --fog-opacity:.9;
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -63,7 +62,7 @@ button{font:inherit;color:inherit}
 /* Fog */
 #fog{position:fixed;inset:0;z-index:-1;opacity:0;transition:opacity 1.6s ease}
 #fog.on{opacity:var(--fog-opacity)}
-#fog::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--bg))}
+#fog::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--bg) 70%,transparent))}
 
 /* Nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:10;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
@@ -98,20 +97,9 @@ nav .wrap{display:flex;align-items:center;gap:8px;height:60px}
 .hi{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 14px}
 h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(64px,10vw,128px);line-height:.88;letter-spacing:-.005em;margin:0}
 h1 em{font-style:normal;color:var(--accent);display:inline-block;margin-left:.06em;cursor:default;outline-offset:6px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.l{position:relative;display:inline-block;transition:transform .35s cubic-bezier(.3,.7,.2,1),color .2s}
-.l::after{content:attr(data-l);position:absolute;left:50%;top:52%;translate:-50% -50%;opacity:0;font-family:var(--ff,inherit);font-style:var(--st,normal);font-weight:var(--fw,400);font-size:var(--fs,1em);line-height:1;color:var(--accent);-webkit-text-stroke:var(--stroke,0) var(--accent);white-space:nowrap;transition:opacity .12s}
-.l.alt{color:transparent;transform:translateY(-.04em) rotate(var(--rot,0deg))}
-.l.alt::after{opacity:1}
-.f1{--ff:"Press Start 2P";--fs:.5em;--rot:-4deg}
-.f2{--ff:"Playfair Display";--st:italic;--fw:800;--fs:.84em;--rot:3deg}
-.f3{--ff:"Rubik Mono One";--fs:.7em;--rot:-2deg}
-.f4{--stroke:2px;--rot:4deg}
-.f4::after{color:transparent}
+.k{display:inline-block;transform-origin:20% 90%;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+#kala:hover .k,#kala.on .k,#kala:focus-visible .k{transform:skewX(-13deg) translateX(.05em)}
 .hero{position:relative}
-.cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:26px;height:42px;border:1.5px solid var(--line);border-radius:14px;display:grid;justify-items:center;padding-top:8px}
-.cue span{width:3px;height:8px;border-radius:2px;background:var(--ink);animation:cue 1.8s ease-in-out infinite}
-@keyframes cue{0%{opacity:0;transform:translateY(-2px)}40%{opacity:1}80%{opacity:0;transform:translateY(12px)}100%{opacity:0}}
 .btn svg.li{width:16px;height:16px}
 .btn:hover svg.li{transform:none}
 .role{font-size:clamp(18px,2.2vw,24px);font-weight:500;margin:20px 0 0;line-height:1.35}
@@ -128,10 +116,15 @@ h1 em{font-style:normal;color:var(--accent);display:inline-block;margin-left:.06
 .btn.main:hover svg.down{transform:translateY(2px)}
 .btn:not(.main):hover{border-color:var(--ink)}
 
-.photo{perspective:900px;justify-self:end;width:100%;max-width:380px}
-.card{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#17130f;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
-.card img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform .5s cubic-bezier(.3,.7,.2,1)}
-.card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.18),transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none}
+.photo{perspective:900px;justify-self:end;width:100%;max-width:330px}
+.card{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#17130f;cursor:pointer;isolation:isolate;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .45s ease}
+.card::before{content:"";position:absolute;inset:0;z-index:1;background:var(--accent);clip-path:circle(0% at 50% 100%);transition:clip-path .6s cubic-bezier(.3,.7,.2,1)}
+.card .cut{z-index:2;opacity:0;transform:translateY(6%) scale(1.02)}
+.card:hover::before,.card.on::before{clip-path:circle(150% at 50% 100%)}
+.card:hover .cut,.card.on .cut{opacity:1;transform:translateY(0) scale(1.06)}
+.card:hover .orig,.card.on .orig{transform:scale(1.04)}
+.card::after{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.18),transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none}
 .card:hover::after{opacity:1}
 
 /* Section heads */
@@ -261,7 +254,6 @@ dialog::backdrop{background:rgba(8,8,10,.86);backdrop-filter:blur(6px);-webkit-b
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:24px;font-size:13px;color:var(--muted)}
 footer img{height:24px;width:auto}
-footer a:hover{color:var(--ink)}
 
 .toast{position:fixed;left:50%;bottom:24px;z-index:30;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;transform:translate(-50%,20px);opacity:0;transition:all .3s;pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1}
@@ -275,18 +267,16 @@ footer a:hover{color:var(--ink)}
 }
 @media (max-width:720px){
   section{padding:48px 0}
-  .hero{min-height:100svh;padding:72px 0 84px;align-items:stretch}
-  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:22px}
-  .photo{order:-1;flex:1 1 auto;display:flex;max-width:none;min-height:0}
-  .card{flex:1;aspect-ratio:auto;width:100%;min-height:220px;max-height:440px;border-radius:20px}
-  .card img{position:absolute;inset:0;object-position:50% 30%}
+  .hero{min-height:100svh;padding:76px 0 40px;align-items:center}
+  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:26px}
+  .photo{order:-1;justify-self:auto;width:min(42vw,176px);max-width:none}
+  .card{border-radius:18px}
   .hi{margin-bottom:8px}
   h1{font-size:clamp(54px,16vw,76px)}
   .role{font-size:18px;margin-top:10px}
   .desc{display:none}
   .cta{display:grid;grid-template-columns:1fr 1fr;margin-top:22px}
   .btn{justify-content:center;height:46px;padding:0 14px;font-size:14px}
-  .cue{bottom:20px}
   #menu a{padding:6px 10px;font-size:12.5px}
   .head{margin-bottom:20px}
   .strip{--col:38vw;margin:0 calc(-1 * clamp(18px,4vw,40px));padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px);scroll-padding:0 clamp(18px,4vw,40px)}
@@ -335,7 +325,7 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div>
       <p class="hi rv">Sang Kala Aji</p>
-      <h1 class="rv">Hi, I'm <em id="kala" tabindex="0"><span class="sr">Kala.</span><span aria-hidden="true"><span class="l" data-l="K">K</span><span class="l" data-l="A">A</span><span class="l" data-l="L">L</span><span class="l" data-l="A">A</span><span class="l" data-l=".">.</span></span></em></h1>
+      <h1 class="rv">Hi, I'm <em id="kala" tabindex="0"><span class="k">Kala.</span></em></h1>
       <p class="role rv">I <span class="swap" id="swap"><span class="on">code websites</span><span>create content</span><span>build interfaces</span><span>tell stories</span></span></p>
       <p class="desc rv">Membangun jembatan antara narasi visual yang memikat dan solusi digital yang fungsional.</p>
       <div class="cta rv">
@@ -345,12 +335,12 @@ footer a:hover{color:var(--ink)}
       </div>
     </div>
     <div class="photo rv">
-      <div class="card" id="card">
-        <img src="1profileajipro.png" alt="Foto profil Sang Kala Aji" width="928" height="1152">
+      <div class="card" id="card" tabindex="0" aria-label="Foto profil Sang Kala Aji">
+        <img class="orig" src="1profileajipro.png" alt="Foto profil Sang Kala Aji" width="928" height="1152">
+        <img class="cut" src="profile-cutout.webp" alt="" width="928" height="1152" loading="lazy">
       </div>
     </div>
   </div>
-  <a class="cue" href="#work" aria-label="Scroll ke karya"><span></span></a>
 </header>
 
 <section id="work">
@@ -409,7 +399,6 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <img class="dark-inv" src="sasas.png" alt="KALA">
     <span>© 2026 KALA, Sang Kala Aji</span>
-    <a href="#about">Kembali ke atas ↑</a>
   </div>
 </footer>
 
@@ -673,10 +662,9 @@ footer a:hover{color:var(--ink)}
     card.addEventListener('pointermove', e => {
       const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
       card.style.transform = `rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 10}deg)`;
-      card.querySelector('img').style.transform = `scale(1.1) translate(${(.5 - x) * 10}px,${(.5 - y) * 10}px)`;
       card.style.setProperty('--gx', x * 100 + '%'); card.style.setProperty('--gy', y * 100 + '%');
     });
-    card.addEventListener('pointerleave', () => { card.style.transform = ''; card.querySelector('img').style.transform = ''; });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
   }
 
   // Eyes follow the pointer (from the old portfolio)
@@ -687,28 +675,11 @@ footer a:hover{color:var(--ink)}
     p.style.transform = `translate(${Math.cos(a) * b.width * .22 * k}px,${Math.sin(a) * b.height * .22 * k}px)`;
   }), {passive: true});
 
-  // "Kala" hover: letters flip through the old portfolio's mixed typefaces, then settle
-  const kala = document.getElementById('kala'), letters = [...kala.querySelectorAll('.l')];
-  const fonts = ['f1', 'f2', 'f3', 'f4'], final = ['f2', 'f1', 'f4', 'f3', 'f2'];
-  let ktimers = [], kOn = false;
-  const setF = (el, f) => { el.classList.remove(...fonts); if (f) el.classList.add(f, 'alt'); else el.classList.remove('alt'); };
-  const clearK = () => { ktimers.forEach(clearTimeout); ktimers = []; };
-  const kalaIn = () => {
-    if (kOn) return; kOn = true; clearK();
-    letters.forEach((el, i) => {
-      for (let k = 0; k < (reduce ? 0 : 4); k++) ktimers.push(setTimeout(() => setF(el, fonts[(i + k) % 4]), i * 60 + k * 85));
-      ktimers.push(setTimeout(() => setF(el, final[i]), i * 60 + (reduce ? 0 : 4 * 85)));
-    });
-  };
-  const kalaOut = () => {
-    if (!kOn) return; kOn = false; clearK();
-    letters.forEach((el, i) => ktimers.push(setTimeout(() => setF(el, null), reduce ? 0 : i * 50)));
-  };
-  kala.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') kalaIn(); });
-  kala.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') kalaOut(); });
-  kala.addEventListener('focus', () => { if (kala.matches(':focus-visible')) kalaIn(); });
-  kala.addEventListener('blur', kalaOut);
-  kala.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') kOn ? kalaOut() : kalaIn(); });
+  // "Kala" turns italic on hover; on touch, a tap toggles it. The portrait does the same with its cutout.
+  const kala = document.getElementById('kala');
+  kala.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') kala.classList.toggle('on'); });
+  card.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') card.classList.toggle('on'); });
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('on'); } });
 
   // Rotating role
   const words = [...document.querySelectorAll('#swap span')];
@@ -780,7 +751,7 @@ footer a:hover{color:var(--ink)}
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   const palette = d => d
     ? {highlightColor:0x4f5dff, midtoneColor:0x1b2170, lowlightColor:0x0e0e10, baseColor:0x0e0e10}
-    : {highlightColor:0xb4bbff, midtoneColor:0xdcdef5, lowlightColor:0xeeeae3, baseColor:0xeeeae3};
+    : {highlightColor:0x5f6dff, midtoneColor:0xaeb6ff, lowlightColor:0xe4e2f0, baseColor:0xeeeae3};
   let fx;
   const start = () => {
     if (!window.VANTA || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
