@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sang Kala Aji | Professional Portfolio</title>
-<meta name="claude:search" content="Personal website and portfolio of Sang Kala Aji (Kala), a web developer and content creator. A calm homepage over a soft animated fog background, with selected work shown as swipeable galleries that open in a viewer, an experience and skills block, a list of social profiles, a name that turns italic on hover, a portrait that swaps to a cutout on a flat blue ground, and a sun and moon button that switches between light and dark mode with a circular reveal. Similar to a personal portfolio or link-in-bio site.">
+<meta name="claude:search" content="Personal website and portfolio of Sang Kala Aji (Kala), a web developer and content creator. A calm homepage over a soft animated fog background, with selected work shown as swipeable galleries that open in a viewer, an experience and skills block, a list of social profiles, a name that turns italic on hover, a tilted portrait card that swaps to a cutout on a flat blue ground, a dark floating pill menu, and a sun and moon button that switches between light and dark mode with a circular reveal. Similar to a personal portfolio or link-in-bio site.">
 
 <!-- SEO Meta Tags -->
 <meta name="description" content="Professional Portfolio of Sang Kala Aji. I Code Websites and Create Content. Membangun jembatan antara narasi visual yang memikat dan solusi digital yang fungsional.">
@@ -31,26 +31,27 @@
 <link rel="icon" href="sasas.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#eeeae3,#0e0e10);
-  --ink:light-dark(#0f0f0f,#eeeae3);
-  --muted:light-dark(#46433e,#a6a29b);
-  --line:light-dark(rgba(15,15,15,.2),rgba(238,234,227,.14));
-  --glass:light-dark(rgba(255,255,255,.78),rgba(22,22,26,.5));
-  --tile:light-dark(#dcd7ce,#1c1c20);
+  --bg:light-dark(#f4f5f7,#0c0d10);
+  --ink:light-dark(#0b0c0e,#f1f2f4);
+  --muted:light-dark(#4b5260,#a3a9b4);
+  --soft:light-dark(#8e95a1,#5f6672);
+  --line:light-dark(rgba(11,12,14,.12),rgba(241,242,244,.12));
+  --glass:light-dark(rgba(255,255,255,.82),rgba(24,25,30,.6));
+  --tile:light-dark(#e3e5e9,#1b1d22);
   --accent:light-dark(#1f2ed6,#7f8bff);
-  --display:"Big Shoulders Display","Arial Narrow",sans-serif;
-  --fog-opacity:.9;
+  --navbg:light-dark(#141416,#1d1f25);
+  --fog-opacity:.8;
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--fog-opacity:.7}}
 :root[data-theme=dark]{--fog-opacity:.7}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%}
@@ -64,22 +65,30 @@ button{font:inherit;color:inherit}
 #fog.on{opacity:var(--fog-opacity)}
 #fog::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--bg) 70%,transparent))}
 
-/* Nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:10;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.solid{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;gap:8px;height:60px}
-.logo{margin-right:auto}
-.logo img{height:28px;width:auto}
-.dark-inv{filter:invert(1)}
-@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .dark-inv{filter:none}}
-:root[data-theme=light] .dark-inv{filter:none}
-#menu{position:relative;display:flex;list-style:none;margin:0;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#menu a{position:relative;z-index:1;display:block;padding:6px 14px;font-size:13px;font-weight:500;color:var(--muted);transition:color .25s}
-#menu a.on{color:var(--bg)}
-.theme{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;transition:border-color .25s,transform .25s}
-.theme:hover{border-color:var(--ink)}
-.theme:active{transform:scale(.92)}
-.theme svg{width:18px;height:18px;overflow:visible;transform:rotate(90deg);transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+/* Nav: floating pill */
+nav{position:fixed;top:14px;left:0;right:0;z-index:10;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.bar{position:relative;pointer-events:auto;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:var(--navbg);color:#f1f2f4;box-shadow:0 14px 34px -14px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.07)}
+.logo{flex:none;width:38px;height:38px;border-radius:50%;background:#f1f2f4;display:grid;place-items:center;margin-right:12px;transition:transform .3s}
+.logo:hover{transform:rotate(-8deg)}
+.logo img{height:21px;width:auto}
+#menu{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+#menu a{display:block;padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:500;color:rgba(241,242,244,.7);transition:color .2s,background .2s}
+#menu a:hover{color:#fff}
+#menu a.on{color:#fff;background:rgba(255,255,255,.1)}
+.lets{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;margin-left:12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:600;color:#fff;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.lets:hover{background:#fff;color:#141416;border-color:#fff}
+.lets svg{width:14px;height:14px;transition:transform .2s}
+.lets:hover svg{transform:translate(2px,-2px)}
+.nbtn{flex:none;width:34px;height:34px;margin-left:6px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}
+.nbtn:hover{background:rgba(255,255,255,.18)}
+.nbtn:active{transform:scale(.92)}
+.nbtn svg{width:17px;height:17px}
+.mbtn{display:none}
+.mbtn i{display:block;width:15px;height:1.6px;background:currentColor;border-radius:2px;transition:transform .3s}
+.mbtn i+i{margin-top:4px}
+.bar.open .mbtn i:first-child{transform:translateY(2.8px) rotate(45deg)}
+.bar.open .mbtn i:last-child{transform:translateY(-2.8px) rotate(-45deg)}
+.theme svg{overflow:visible;transform:rotate(90deg);transition:transform .6s cubic-bezier(.3,.7,.2,1)}
 .theme .core{transition:r .5s cubic-bezier(.3,.7,.2,1)}
 .theme .cut{transition:cx .5s cubic-bezier(.3,.7,.2,1),cy .5s cubic-bezier(.3,.7,.2,1)}
 .theme .rays{transform-origin:12px 12px;transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .35s}
@@ -89,48 +98,43 @@ nav .wrap{display:flex;align-items:center;gap:8px;height:60px}
 .is-dark .theme .rays{transform:scale(.4) rotate(90deg);opacity:0}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){z-index:2}
-.pill{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:999px;background:var(--ink);transition:transform .35s cubic-bezier(.3,.7,.2,1),width .35s cubic-bezier(.3,.7,.2,1)}
 
 /* Hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding:96px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,6vw,80px);align-items:center;width:100%}
-.hi{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 14px}
-h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(64px,10vw,128px);line-height:.88;letter-spacing:-.005em;margin:0}
-h1 em{font-style:normal;color:var(--accent);display:inline-block;margin-left:.06em;cursor:default;outline-offset:6px}
-.k{display:inline-block;transform-origin:20% 90%;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
-#kala:hover .k,#kala.on .k,#kala:focus-visible .k{transform:skewX(-13deg) translateX(.05em)}
-.hero{position:relative}
-.btn svg.li{width:16px;height:16px}
-.btn:hover svg.li{transform:none}
-.role{font-size:clamp(18px,2.2vw,24px);font-weight:500;margin:20px 0 0;line-height:1.35}
-.swap{position:relative;display:inline-grid;vertical-align:bottom;overflow:hidden;color:var(--accent)}
-.swap span{grid-area:1/1;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .55s}
-.swap span:not(.on){transform:translateY(100%);opacity:0}
-.swap span.out{transform:translateY(-100%);opacity:0}
-.desc{color:var(--muted);max-width:42ch;margin:12px 0 0}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .25s,color .25s,border-color .25s;cursor:pointer}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,88px);align-items:center;width:100%}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+h1{font-weight:700;font-size:clamp(38px,5.2vw,64px);line-height:1.05;letter-spacing:-.035em;margin:0}
+.soft{color:var(--soft)}
+h1 em{font-style:normal;display:inline-block;cursor:default;outline-offset:6px}
+.k{display:inline-block;transform-origin:30% 90%;transition:transform .45s cubic-bezier(.3,.7,.2,1),color .3s}
+#kala:hover .k,#kala.on .k,#kala:focus-visible .k{transform:skewX(-12deg) translateX(.04em);color:var(--accent)}
+.lead{font-size:16.5px;line-height:1.7;color:var(--muted);max-width:47ch;margin:22px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.chips li{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--glass);transition:background .25s,color .25s,border-color .25s;cursor:pointer}
 .btn svg{width:15px;height:15px;transition:transform .25s}
 .btn:hover svg{transform:translate(2px,-2px)}
 .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.main:hover svg.down{transform:translateY(2px)}
 .btn:not(.main):hover{border-color:var(--ink)}
+.btn svg.li{width:16px;height:16px}
+.btn:hover svg.li{transform:none}
 
-.photo{perspective:900px;justify-self:end;width:100%;max-width:330px}
-.card{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#17130f;cursor:pointer;isolation:isolate;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .45s ease}
+.photo{justify-self:end;width:100%;max-width:340px;padding:12px}
+.card{position:relative;aspect-ratio:1/1.06;border-radius:24px;overflow:hidden;background:#17130f;cursor:pointer;isolation:isolate;transform:rotate(4deg);box-shadow:0 44px 70px -34px rgba(15,20,40,.55),0 14px 26px -14px rgba(15,20,40,.3);transition:transform .6s cubic-bezier(.3,.7,.2,1),box-shadow .6s}
+.card:hover,.card.on,.card:focus-visible{transform:rotate(0) scale(1.02)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .45s ease}
 .card::before{content:"";position:absolute;inset:0;z-index:1;background:var(--accent);clip-path:circle(0% at 50% 100%);transition:clip-path .6s cubic-bezier(.3,.7,.2,1)}
 .card .cut{z-index:2;opacity:0;transform:translateY(6%) scale(1.02)}
-.card:hover::before,.card.on::before{clip-path:circle(150% at 50% 100%)}
-.card:hover .cut,.card.on .cut{opacity:1;transform:translateY(0) scale(1.06)}
+.card:hover::before,.card.on::before,.card:focus-visible::before{clip-path:circle(150% at 50% 100%)}
+.card:hover .cut,.card.on .cut,.card:focus-visible .cut{opacity:1;transform:translateY(0) scale(1.06)}
 .card:hover .orig,.card.on .orig{transform:scale(1.04)}
-.card::after{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.18),transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none}
-.card:hover::after{opacity:1}
 
 /* Section heads */
 section{padding:clamp(56px,8vw,96px) 0}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:28px}
-h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(40px,6vw,72px);line-height:.92;margin:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:32px}
+h2{font-weight:700;font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.03em;margin:0;max-width:18ch}
 .head p{color:var(--muted);max-width:40ch;margin:0}
 
 /* Work */
@@ -150,7 +154,7 @@ h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size
 .who{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
 .who img{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .who b{color:var(--ink);font-weight:600}
-.case h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(30px,3.6vw,40px);line-height:.95;margin:0}
+.case h3{font-weight:700;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.02em;margin:0}
 .case p{margin:0;color:var(--muted);font-size:14px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:4px 0 0;font-size:13px}
 dt{color:var(--muted)}
@@ -186,10 +190,7 @@ dd{margin:0;font-weight:500}
 .stack span{font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
 
 /* Profile / CV */
-.cv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
-.bio{font-size:clamp(18px,2vw,22px);line-height:1.45;font-weight:500;margin:0}
-.cv>div:first-child{align-self:start;position:sticky;top:96px}
-.bio mark{background:none;color:var(--accent)}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
 .cv h3{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px}
 .tl{list-style:none;margin:0 0 28px;padding:0}
 .tl li{display:grid;grid-template-columns:4.5em 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
@@ -218,8 +219,8 @@ dd{margin:0;font-weight:500}
 
 /* Thanks band (eyes from old portfolio) */
 .thanks{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(48px,8vw,96px);padding-top:28px;border-top:1px solid var(--line)}
-.thanks p{margin:0;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(28px,4vw,44px);line-height:1}
-.thanks small{display:block;font-family:Inter,sans-serif;text-transform:none;font-weight:500;font-size:14px;color:var(--muted);margin-top:8px}
+.thanks p{margin:0;font-weight:700;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.03em}
+.thanks small{display:block;letter-spacing:0;font-weight:500;font-size:14px;color:var(--muted);margin-top:8px}
 .eyes{display:flex;gap:8px}
 .eye{width:44px;height:58px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 .pupil{width:18px;height:24px;border-radius:50%;background:var(--bg);display:grid;place-items:center;transition:transform .08s linear}
@@ -258,31 +259,38 @@ footer img{height:24px;width:auto}
 .toast{position:fixed;left:50%;bottom:24px;z-index:30;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;transform:translate(-50%,20px);opacity:0;transition:all .3s;pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1}
 
+@media (max-width:820px){
+  .bar{width:100%;max-width:560px}
+  .logo{margin-right:auto}
+  .mbtn{display:grid;place-items:center;align-content:center}
+  #menu{position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:2px;padding:8px;border-radius:22px;background:var(--navbg);box-shadow:0 18px 40px -16px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.07);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top center;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.3,.7,.2,1)}
+  .bar.open #menu{opacity:1;transform:none;pointer-events:auto}
+  #menu a{padding:12px 16px;font-size:15px}
+}
 @media (max-width:860px){
   .case{grid-template-columns:1fr;grid-template-areas:'top' 'media' 'body';grid-template-rows:auto;padding:28px 0;gap:14px}
   .arrows{display:none}
   .cv{grid-template-columns:1fr}
-  .cv>div:first-child{position:static}
   .list{grid-template-columns:1fr}
 }
 @media (max-width:720px){
   section{padding:48px 0}
-  .hero{min-height:100svh;padding:76px 0 40px;align-items:center}
-  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:26px}
-  .photo{order:-1;justify-self:auto;width:min(42vw,176px);max-width:none}
-  .card{border-radius:18px}
-  .hi{margin-bottom:8px}
-  h1{font-size:clamp(54px,16vw,76px)}
-  .role{font-size:18px;margin-top:10px}
-  .desc{display:none}
-  .cta{display:grid;grid-template-columns:1fr 1fr;margin-top:22px}
-  .btn{justify-content:center;height:46px;padding:0 14px;font-size:14px}
-  #menu a{padding:6px 10px;font-size:12.5px}
+  .hero{padding:88px 0 36px}
+  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:24px}
+  .photo{order:-1;justify-self:auto;width:min(38vw,156px);max-width:none;padding:6px 0 0 6px}
+  .lead .more{display:none}
+  .card{border-radius:20px}
+  h1{font-size:clamp(32px,9.2vw,42px)}
+  .eyebrow{margin-bottom:12px}
+  .lead{font-size:15px;margin-top:16px}
+  .chips{display:none}
+  .cta{display:grid;grid-template-columns:1fr 1fr;margin-top:24px}
+  .btn{justify-content:center;height:46px;padding:0 14px}
+  .lets{height:32px;padding:0 12px;margin-left:0;font-size:12.5px}
   .head{margin-bottom:20px}
   .strip{--col:38vw;margin:0 calc(-1 * clamp(18px,4vw,40px));padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px);scroll-padding:0 clamp(18px,4vw,40px)}
   .strip.wide{--col:62vw}
   .it{border-radius:12px}
-  .bio{font-size:17px}
   .row{padding:12px;gap:12px}
   .ico{width:32px;height:32px;border-radius:9px}
   .ico svg{width:15px;height:15px}
@@ -303,31 +311,33 @@ footer img{height:24px;width:auto}
 <div id="fog" aria-hidden="true"></div>
 
 <nav id="nav">
-  <div class="wrap">
-    <a class="logo" href="#about" aria-label="KALA, ke atas"><img class="dark-inv" src="sasas.png" alt="KALA"></a>
+  <div class="bar" id="bar">
+    <a class="logo" href="#about" aria-label="KALA, ke atas"><img src="sasas.png" alt="KALA"></a>
     <ul id="menu">
-      <li><a href="#about" data-s="about">About</a></li>
+      <li><a href="#about" data-s="about">About Me</a></li>
       <li><a href="#work" data-s="work">Work</a></li>
+      <li><a href="#profile" data-s="profile">Experience</a></li>
       <li><a href="#connect" data-s="connect">Contact</a></li>
-      <li aria-hidden="true" class="pill" id="pill"></li>
     </ul>
-    <button class="theme" id="theme" type="button" aria-label="Ganti ke mode gelap">
+    <a class="lets" href="https://linkedin.com/in/sangkalaaji" target="_blank" rel="noopener">Let's Connect <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <button class="nbtn theme" id="theme" type="button" aria-label="Ganti ke mode gelap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <mask id="moon-cut"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="24" cy="4" r="7" fill="#000"/></mask>
         <circle class="core" cx="12" cy="12" r="5" mask="url(#moon-cut)" fill="currentColor" stroke="none"/>
         <g class="rays"><path d="M12 1.5v2.2M12 20.3v2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M1.5 12h2.2M20.3 12h2.2M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></g>
       </svg>
     </button>
+    <button class="nbtn mbtn" id="mbtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
 </nav>
 
 <header class="hero" id="about">
   <div class="wrap">
     <div>
-      <p class="hi rv">Sang Kala Aji</p>
-      <h1 class="rv">Hi, I'm <em id="kala" tabindex="0"><span class="k">Kala.</span></em></h1>
-      <p class="role rv">I <span class="swap" id="swap"><span class="on">code websites</span><span>create content</span><span>build interfaces</span><span>tell stories</span></span></p>
-      <p class="desc rv">Membangun jembatan antara narasi visual yang memikat dan solusi digital yang fungsional.</p>
+      <p class="eyebrow rv">About me</p>
+      <h1 class="rv">Hi, I'm <em id="kala" tabindex="0"><span class="k">Kala</span></em>. <span class="soft">I code websites &amp; create content.</span></h1>
+      <p class="lead rv">Mahasiswa Sistem Informasi di Bandung yang memadukan logika pengembangan web dengan estetika desain grafis.<span class="more"> Membangun jembatan antara narasi visual yang memikat dan solusi digital yang fungsional.</span></p>
+      <ul class="chips rv"><li>Web Development</li><li>Graphic Design</li><li>Video Editing</li><li>Content Creation</li><li>Social Media</li></ul>
       <div class="cta rv">
         <a class="btn main" href="#work">Lihat karya
           <svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -346,7 +356,7 @@ footer img{height:24px;width:auto}
 <section id="work">
   <div class="wrap">
     <div class="head rv">
-      <h2>Selected work</h2>
+      <div><p class="eyebrow">Work</p><h2>Selected work, <span class="soft">dari web sampai konten.</span></h2></div>
       <p>Web, konten sosial media, video, dan karya visual. Geser galerinya, ketuk untuk melihat lebih dekat.</p>
     </div>
     <div class="filters rv" id="filters" role="toolbar" aria-label="Filter karya"></div>
@@ -355,11 +365,10 @@ footer img{height:24px;width:auto}
 </section>
 
 <section id="profile">
+  <div class="wrap">
+    <div class="head rv"><div><p class="eyebrow">Experience</p><h2>Pengalaman <span class="soft">&amp; keahlian.</span></h2></div></div>
+  </div>
   <div class="wrap cv">
-    <div class="rv">
-      <h2 style="margin-bottom:20px">Profil</h2>
-      <p class="bio">Halo, saya Kalla. Mahasiswa Sistem Informasi di Bandung dengan passion besar di persimpangan <mark>teknologi &amp; visual creative</mark>. Memadukan logika pengembangan web dengan estetika desain grafis. Di luar ngoding &amp; desain, saya aktif bersepeda &amp; lari.</p>
-    </div>
     <div class="rv">
       <h3>Pengalaman</h3>
       <ul class="tl">
@@ -371,6 +380,8 @@ footer img{height:24px;width:auto}
       <ul class="tl">
         <li><time>Sekarang</time><div><b>S1 Sistem Informasi</b><span>STMIK Bandung · Belum lulus</span></div></li>
       </ul>
+    </div>
+    <div class="rv">
       <h3>Keahlian</h3>
       <ul class="tags"><li>Web Development</li><li>Graphic Design</li><li>Video Editing</li><li>Content Creation</li></ul>
       <h3>Software</h3>
@@ -384,7 +395,7 @@ footer img{height:24px;width:auto}
 <section id="connect">
   <div class="wrap">
     <div class="head rv">
-      <h2>Digital presence</h2>
+      <div><p class="eyebrow">Contact</p><h2>Digital presence. <span class="soft">Mari terhubung.</span></h2></div>
       <p>Terhubung dan berkolaborasi melalui berbagai platform digital. Menjelajahi ruang kreatif dan teknikal.</p>
     </div>
     <ul class="list" id="links"></ul>
@@ -532,7 +543,6 @@ footer img{height:24px;width:auto}
   }));
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   // Carousel thumbs cycle while visible; videos play while visible
   const visible = new Set();
@@ -656,17 +666,6 @@ footer img{height:24px;width:auto}
     r.style.setProperty('--my', (e.clientY - b.top) + 'px');
   }));
 
-  // Portrait tilt
-  const card = document.getElementById('card');
-  if (fine && !reduce) {
-    card.addEventListener('pointermove', e => {
-      const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-      card.style.transform = `rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 10}deg)`;
-      card.style.setProperty('--gx', x * 100 + '%'); card.style.setProperty('--gy', y * 100 + '%');
-    });
-    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-  }
-
   // Eyes follow the pointer (from the old portfolio)
   const pupils = document.querySelectorAll('.pupil');
   addEventListener('pointermove', e => pupils.forEach(p => {
@@ -676,20 +675,10 @@ footer img{height:24px;width:auto}
   }), {passive: true});
 
   // "Kala" turns italic on hover; on touch, a tap toggles it. The portrait does the same with its cutout.
-  const kala = document.getElementById('kala');
+  const kala = document.getElementById('kala'), card = document.getElementById('card');
   kala.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') kala.classList.toggle('on'); });
   card.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') card.classList.toggle('on'); });
   card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('on'); } });
-
-  // Rotating role
-  const words = [...document.querySelectorAll('#swap span')];
-  let wi = 0;
-  if (!reduce) setInterval(() => {
-    const cur = words[wi]; wi = (wi + 1) % words.length;
-    cur.classList.remove('on'); cur.classList.add('out');
-    words[wi].classList.remove('out'); words[wi].classList.add('on');
-    setTimeout(() => cur.classList.remove('out'), 600);
-  }, 2400);
 
   // Reveal on scroll
   const io = new IntersectionObserver(es => es.forEach((e, i) => {
@@ -721,22 +710,21 @@ footer img{height:24px;width:auto}
     ));
   });
 
-  // Nav: solid on scroll + sliding pill on active section
-  const nav = document.getElementById('nav'), pill = document.getElementById('pill');
+  // Nav: active section highlight + mobile menu
+  const bar = document.getElementById('bar'), mbtn = document.getElementById('mbtn');
   const navLinks = [...document.querySelectorAll('#menu a[data-s]')];
-  const setActive = id => navLinks.forEach(a => {
-    const on = a.dataset.s === id; a.classList.toggle('on', on);
-    if (on) { pill.style.width = a.offsetWidth + 'px'; pill.style.transform = `translateX(${a.offsetLeft}px)`; }
-  });
-  const sections = ['connect', 'work'];
+  const setMenu = open => { bar.classList.toggle('open', open); mbtn.setAttribute('aria-expanded', open); mbtn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu'); };
+  mbtn.addEventListener('click', () => setMenu(!bar.classList.contains('open')));
+  navLinks.forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', e => { if (!bar.contains(e.target)) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  const sections = ['connect', 'profile', 'work'];
   const onScroll = () => {
-    nav.classList.toggle('solid', scrollY > 24);
-    const hit = sections.find(id => document.getElementById(id).getBoundingClientRect().top < innerHeight * .5);
-    setActive(hit || 'about');
+    const hit = sections.find(id => document.getElementById(id).getBoundingClientRect().top < innerHeight * .45) || 'about';
+    navLinks.forEach(a => a.classList.toggle('on', a.dataset.s === hit));
   };
   addEventListener('scroll', onScroll, {passive: true});
   addEventListener('resize', () => { onScroll(); document.querySelectorAll('.strip').forEach(syncArrows); });
-  document.fonts?.ready.then(onScroll);
   onScroll();
 }
 </script>
