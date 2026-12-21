@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sang Kala Aji | Professional Portfolio</title>
-<meta name="claude:search" content="Personal website and portfolio of Sang Kala Aji (Kala), a web developer and content creator. A calm homepage over a soft animated fog background, with selected work shown as swipeable galleries that open in a viewer, an experience and skills block, a list of social profiles, a name that turns italic on hover, a tilted portrait card that swaps to a cutout on a flat blue ground, a dark floating pill menu, and a sun and moon button that switches between light and dark mode with a circular reveal. Similar to a personal portfolio or link-in-bio site.">
+<meta name="claude:search" content="Personal website and portfolio of Sang Kala Aji (Kalla), a web developer and content creator. A calm homepage over a soft animated fog background, with selected work shown as swipeable galleries that open in a viewer, an experience and skills block, a list of social profiles, a name that turns italic on hover, a tilted portrait card, a dark floating pill menu, and a sun and moon button that switches between light and dark mode with a circular reveal. Similar to a personal portfolio or link-in-bio site.">
 
 <!-- SEO Meta Tags -->
 <meta name="description" content="Professional Portfolio of Sang Kala Aji. I Code Websites and Create Content. Membangun jembatan antara narasi visual yang memikat dan solusi digital yang fungsional.">
@@ -15,14 +15,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kala-works.vercel.app/">
 <meta property="og:title" content="Sang Kala Aji | Professional Portfolio">
-<meta property="og:description" content="Hi, I'm Kala. I Code Websites and Create Content. Explore my professional portfolio.">
+<meta property="og:description" content="Hi, I'm Kalla. I Code Websites and Create Content. Explore my professional portfolio.">
 <meta property="og:image" content="https://kala-works.vercel.app/AjiS.jpg">
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:url" content="https://kala-works.vercel.app/">
 <meta property="twitter:title" content="Sang Kala Aji | Professional Portfolio">
-<meta property="twitter:description" content="Hi, I'm Kala. I Code Websites and Create Content. Explore my professional portfolio.">
+<meta property="twitter:description" content="Hi, I'm Kalla. I Code Websites and Create Content. Explore my professional portfolio.">
 <meta property="twitter:image" content="https://kala-works.vercel.app/AjiS.jpg">
 
 <script>
@@ -36,9 +36,9 @@
 :root{
   color-scheme:light dark;
   --bg:light-dark(#f4f5f7,#0c0d10);
-  --ink:light-dark(#0b0c0e,#f1f2f4);
-  --muted:light-dark(#4b5260,#a3a9b4);
-  --soft:light-dark(#8e95a1,#5f6672);
+  --ink:light-dark(#08090b,#f6f7f9);
+  --muted:light-dark(#2c323c,#ccd1d9);
+  --soft:light-dark(#555c68,#9ea5b1);
   --line:light-dark(rgba(11,12,14,.12),rgba(241,242,244,.12));
   --glass:light-dark(rgba(255,255,255,.82),rgba(24,25,30,.6));
   --tile:light-dark(#e3e5e9,#1b1d22);
@@ -72,7 +72,7 @@ nav{position:fixed;top:14px;left:0;right:0;z-index:10;display:flex;justify-conte
 .logo:hover{transform:rotate(-8deg)}
 .logo img{height:21px;width:auto}
 #menu{display:flex;gap:2px;list-style:none;margin:0;padding:0}
-#menu a{display:block;padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:500;color:rgba(241,242,244,.7);transition:color .2s,background .2s}
+#menu a{display:block;padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:500;color:rgba(241,242,244,.85);transition:color .2s,background .2s}
 #menu a:hover{color:#fff}
 #menu a.on{color:#fff;background:rgba(255,255,255,.1)}
 .lets{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;margin-left:12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:600;color:#fff;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
@@ -122,14 +122,9 @@ h1 em{font-style:normal;display:inline-block;cursor:default;outline-offset:6px}
 .btn:hover svg.li{transform:none}
 
 .photo{justify-self:end;width:100%;max-width:340px;padding:12px}
-.card{position:relative;aspect-ratio:1/1.06;border-radius:24px;overflow:hidden;background:#17130f;cursor:pointer;isolation:isolate;transform:rotate(4deg);box-shadow:0 44px 70px -34px rgba(15,20,40,.55),0 14px 26px -14px rgba(15,20,40,.3);transition:transform .6s cubic-bezier(.3,.7,.2,1),box-shadow .6s}
-.card:hover,.card.on,.card:focus-visible{transform:rotate(0) scale(1.02)}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .45s ease}
-.card::before{content:"";position:absolute;inset:0;z-index:1;background:var(--accent);clip-path:circle(0% at 50% 100%);transition:clip-path .6s cubic-bezier(.3,.7,.2,1)}
-.card .cut{z-index:2;opacity:0;transform:translateY(6%) scale(1.02)}
-.card:hover::before,.card.on::before,.card:focus-visible::before{clip-path:circle(150% at 50% 100%)}
-.card:hover .cut,.card.on .cut,.card:focus-visible .cut{opacity:1;transform:translateY(0) scale(1.06)}
-.card:hover .orig,.card.on .orig{transform:scale(1.04)}
+.card{position:relative;aspect-ratio:1/1.06;border-radius:24px;overflow:hidden;background:#17130f;transform:rotate(4deg);box-shadow:0 44px 70px -34px rgba(15,20,40,.55),0 14px 26px -14px rgba(15,20,40,.3);transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.card:hover{transform:rotate(0) scale(1.02)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
 
 /* Section heads */
 section{padding:clamp(56px,8vw,96px) 0}
@@ -277,7 +272,7 @@ footer img{height:24px;width:auto}
   section{padding:48px 0}
   .hero{padding:88px 0 36px}
   .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:24px}
-  .photo{order:-1;justify-self:auto;width:min(38vw,156px);max-width:none;padding:6px 0 0 6px}
+  .photo{order:-1;align-self:center;justify-self:auto;width:min(40vw,164px);max-width:none;padding:6px 0 0}
   .lead .more{display:none}
   .card{border-radius:20px}
   h1{font-size:clamp(32px,9.2vw,42px)}
@@ -335,7 +330,7 @@ footer img{height:24px;width:auto}
   <div class="wrap">
     <div>
       <p class="eyebrow rv">About me</p>
-      <h1 class="rv">Hi, I'm <em id="kala" tabindex="0"><span class="k">Kala</span></em>. <span class="soft">I code websites &amp; create content.</span></h1>
+      <h1 class="rv">Hi, I'm <em id="kala" tabindex="0"><span class="k">Kalla</span></em>. <span class="soft">I code websites &amp; create content.</span></h1>
       <p class="lead rv">Mahasiswa Sistem Informasi di Bandung yang memadukan logika pengembangan web dengan estetika desain grafis.<span class="more"> Membangun jembatan antara narasi visual yang memikat dan solusi digital yang fungsional.</span></p>
       <ul class="chips rv"><li>Web Development</li><li>Graphic Design</li><li>Video Editing</li><li>Content Creation</li><li>Social Media</li></ul>
       <div class="cta rv">
@@ -345,9 +340,8 @@ footer img{height:24px;width:auto}
       </div>
     </div>
     <div class="photo rv">
-      <div class="card" id="card" tabindex="0" aria-label="Foto profil Sang Kala Aji">
-        <img class="orig" src="1profileajipro.png" alt="Foto profil Sang Kala Aji" width="928" height="1152">
-        <img class="cut" src="profile-cutout.webp" alt="" width="928" height="1152" loading="lazy">
+      <div class="card">
+        <img src="1profileajipro.png" alt="Foto profil Sang Kala Aji" width="928" height="1152">
       </div>
     </div>
   </div>
@@ -674,11 +668,9 @@ footer img{height:24px;width:auto}
     p.style.transform = `translate(${Math.cos(a) * b.width * .22 * k}px,${Math.sin(a) * b.height * .22 * k}px)`;
   }), {passive: true});
 
-  // "Kala" turns italic on hover; on touch, a tap toggles it. The portrait does the same with its cutout.
-  const kala = document.getElementById('kala'), card = document.getElementById('card');
+  // "Kalla" turns italic on hover; on touch, a tap toggles it.
+  const kala = document.getElementById('kala');
   kala.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') kala.classList.toggle('on'); });
-  card.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') card.classList.toggle('on'); });
-  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('on'); } });
 
   // Reveal on scroll
   const io = new IntersectionObserver(es => es.forEach((e, i) => {
