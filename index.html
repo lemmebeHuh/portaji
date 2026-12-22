@@ -335,7 +335,7 @@ footer img{height:24px;width:auto}
 
 <nav id="nav">
   <div class="bar" id="bar">
-    <a class="logo" href="#about" aria-label="KALA, ke atas"><img src="sasas.png" alt="KALA"></a>
+    <a class="logo" href="#about" aria-label="KALA, ke atas"><img src="logo.webp" alt="KALA"></a>
     <ul id="menu">
       <li><a href="#about" data-s="about">About Me</a></li>
       <li><a href="#work" data-s="work">Work</a></li>
@@ -371,7 +371,7 @@ footer img{height:24px;width:auto}
     </div>
     <div class="photo rv">
       <div class="card">
-        <img src="1profileajipro.png" alt="Foto Sang Kala Aji (Kalla), web developer dan content creator di Bandung" width="928" height="1152">
+        <img src="profile-hero.webp" fetchpriority="high" alt="Foto Sang Kala Aji (Kalla), web developer dan content creator di Bandung" width="928" height="1152">
       </div>
     </div>
   </div>
@@ -393,7 +393,6 @@ footer img{height:24px;width:auto}
     <div class="head rv"><div><p class="eyebrow">Experience</p><h2>Pengalaman <span class="soft">&amp; keahlian.</span></h2></div>
       <div class="cvdl">
         <a class="btn main" href="cv/CV-Sang-Kala-Aji-EN.pdf" download>Download CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a>
-        <a class="btn" href="cv/CV-Sang-Kala-Aji-ID.pdf" download hreflang="id">Versi Indonesia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a>
       </div></div>
   </div>
   <div class="wrap cv">
@@ -406,7 +405,7 @@ footer img{height:24px;width:auto}
       </ul>
       <h3>Pendidikan</h3>
       <ul class="tl">
-        <li><time>Sekarang</time><div><b>S1 Sistem Informasi</b><span>STMIK Bandung · Belum lulus</span></div></li>
+        <li><time>Sekarang</time><div><b>S1 Sistem Informasi</b><span>STMIK Bandung · Undergraduate</span></div></li>
       </ul>
     </div>
     <div class="rv">
@@ -436,7 +435,7 @@ footer img{height:24px;width:auto}
 
 <footer>
   <div class="wrap">
-    <img class="dark-inv" src="sasas.png" alt="KALA">
+    <img class="dark-inv" src="logo.webp" alt="KALA">
     <span>© 2026 KALA, Sang Kala Aji</span>
   </div>
 </footer>
@@ -461,6 +460,8 @@ footer img{height:24px;width:auto}
 <script>
 {
   const W = 'work/';
+  // Galleries use light WebP copies; the viewer opens the original file.
+  const thumb = s => s.replace(/^work\/(.+)\.jpg$/, 'work/thumb/$1.webp');
   const ig = id => `https://www.instagram.com/lokerlaundryid/reel/${id}/`;
   const lf = id => `https://www.instagram.com/lukyfresh.id/p/${id}/`;
   const range = (dir, n) => Array.from({length: n}, (_, i) => `${W}lukyfresh/${dir}/${i + 1}.jpg`);
@@ -523,15 +524,15 @@ footer img{height:24px;width:auto}
     if (it.kind === 'yt') return `<a class="it yt" href="${it.url}" target="_blank" rel="noopener" aria-label="${label} di YouTube">
       <span class="fallback">${svg(P.play)}</span><img src="${it.src[0]}" alt="" loading="lazy" onerror="this.remove()"><span class="ytt">${label}</span></a>`;
     const media = it.kind === 'video'
-      ? `<video src="${it.src[0]}" poster="${it.poster}" muted loop playsinline preload="metadata"></video><span class="badge">${svg(P.play)}Video</span>`
-      : it.src.map((s, k) => `<img src="${s}" alt="" loading="lazy"${many ? ` class="fade${k === 0 ? ' on' : ''}"` : ''}${many && k === 0 ? ' style="position:relative"' : ''}>`).join('')
+      ? `<video src="${it.src[0]}" poster="${thumb(it.poster)}" muted loop playsinline preload="none"></video><span class="badge">${svg(P.play)}Video</span>`
+      : it.src.map((s, k) => `<img src="${thumb(s)}" alt="" loading="lazy"${many ? ` class="fade${k === 0 ? ' on' : ''}"` : ''}${many && k === 0 ? ' style="position:relative"' : ''}>`).join('')
         + (many ? `<span class="badge">${svg(P.stack)}${it.src.length}</span>` : '');
     return `<button class="it${it.kind === 'reel' ? ' reel' : ''}" type="button" data-c="${ci}" data-i="${ii}" aria-label="Lihat ${label}">${media}</button>`;
   };
   document.getElementById('cases').innerHTML = cases.map((c, ci) => `
     <article class="case rv" data-cat="${c.cat}" id="${c.id}">
       <div class="top">
-        <div class="who">${c.logo ? `<img src="${c.logo}" alt="">` : ''}<span><b>${esc(c.client)}</b>${c.year ? ` · ${esc(c.year)}` : ''}</span></div>
+        <div class="who">${c.logo ? `<img src="${thumb(c.logo)}" alt="">` : ''}<span><b>${esc(c.client)}</b>${c.year ? ` · ${esc(c.year)}` : ''}</span></div>
         <h3>${esc(c.title)}</h3>
       </div>
       <div class="body">
