@@ -183,10 +183,17 @@ dt{color:var(--muted)}
 dd{margin:0;font-weight:500}
 
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:var(--col,clamp(150px,19vw,210px));gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 2px;padding:2px 2px 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior-x:contain}
+.strip.screens{--col:clamp(300px,38vw,520px)}
 .strip.wide{--col:clamp(220px,28vw,300px)}
 .it{position:relative;scroll-snap-align:start;aspect-ratio:var(--r,4/5);border-radius:14px;overflow:hidden;background:var(--tile);border:0;padding:0;cursor:pointer;text-align:left}
 .it.reel{--r:9/16}
 .it.yt{--r:16/9}
+.it.web{aspect-ratio:auto;overflow:visible;border-radius:0;background:none;color:inherit}
+.it.web img{display:block;height:auto;aspect-ratio:16/10;border-radius:14px;box-shadow:0 0 0 1px var(--line);transition:opacity .25s}
+.it.web:hover img{transform:none;opacity:.88}
+.it.web .cap{display:block;margin-top:10px;font-size:13px;font-weight:500;color:var(--muted)}
+.golinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.golinks .btn{height:38px;padding:0 15px;font-size:13px}
 .it img,.it video{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .5s}
 .it:hover img,.it:hover video{transform:scale(1.04)}
 .it .fade{position:absolute;inset:0;opacity:0}
@@ -203,13 +210,6 @@ dd{margin:0;font-weight:500}
 .arrows button:disabled{opacity:.35;cursor:default}
 .arrows svg{width:16px;height:16px}
 
-.webcard{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;background:var(--glass);overflow:hidden}
-.webcard div{display:flex;gap:14px;align-items:baseline;padding:16px 18px;border-top:1px solid var(--line)}
-.webcard div:first-child{border-top:0}
-.webcard b{font-weight:600}
-.webcard span{color:var(--muted);font-size:13px}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.stack span{font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
 
 /* Profile / CV */
 .cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
@@ -313,6 +313,7 @@ footer img{height:24px;width:auto}
   .head{margin-bottom:20px}
   .strip{--col:38vw;margin:0 calc(-1 * clamp(18px,4vw,40px));padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px);scroll-padding:0 clamp(18px,4vw,40px)}
   .strip.wide{--col:62vw}
+  .strip.screens{--col:82vw}
   .it{border-radius:12px}
   .row{padding:12px;gap:12px}
   .ico{width:38px;height:38px;border-radius:11px}
@@ -464,13 +465,16 @@ footer img{height:24px;width:auto}
   const thumb = s => s.replace(/^work\/(.+)\.jpg$/, 'work/thumb/$1.webp');
   const ig = id => `https://www.instagram.com/lokerlaundryid/reel/${id}/`;
   const lf = id => `https://www.instagram.com/lukyfresh.id/p/${id}/`;
+  const PK = 'https://kp-pangkalankomputer.vercel.app';
   const range = (dir, n) => Array.from({length: n}, (_, i) => `${W}lukyfresh/${dir}/${i + 1}.jpg`);
 
   const cases = [
-    {id:'web', cat:'web', title:'Web dev & IT solutions', client:'PKID', year:'2025',
-     desc:'Membangun fungsionalitas pelacakan progres status servis barang secara akurat di PKID.',
-     focus:'Fullstack, frontend, backend', tools:['Laravel'],
-     web:[['Sistem Pelacakan Servis','Lacak progres status servis barang']]},
+    {id:'web', cat:'web', title:'Sistem servis toko komputer', client:'Pangkalan Komputer ID', year:'2025 – 2026',
+     desc:'Situs dan sistem servis untuk toko komputer di Sukasari, Bandung. Pelanggan memantau perbaikan dan menyetujui biaya lewat satu kode, tanpa membuat akun. Staf mengurus tiket, kasir, dan nota dari satu panel. Berawal dari Kerja Praktik dengan Laravel, lalu saya tulis ulang dengan Next.js dan Supabase.',
+     focus:'Fullstack, UI design, database', tools:['Next.js','React','TypeScript','Tailwind CSS','Supabase'],
+     links:[['Buka situs', PK], ['Coba lacak servis', PK + '/lacak/PK-CONTOH23']], screens:true,
+     items:[['beranda','Beranda',''],['lacak','Lacak servis','/lacak/PK-CONTOH23'],['panel','Panel staf'],['layanan','Layanan','/layanan'],['mobile','Tampilan HP','']]
+       .map(([f, title, path]) => ({kind:'web', title, src:[`${W}pkid/${f}.jpg`], url: path === undefined ? '' : PK + path}))},
     {id:'berani', cat:'konten', title:'Content creation & video', client:'Berani Laundry Support System', year:'2025',
      desc:'Merancang dan memproduksi materi visual serta video editing untuk konten digital dan promosi LOKERLAUNDRY ID, serta mengelola akun Instagram dan TikTok-nya.',
      focus:'Content creator, video editing, visual asset', tools:['CapCut','Canva'],
@@ -527,7 +531,7 @@ footer img{height:24px;width:auto}
       ? `<video src="${it.src[0]}" poster="${thumb(it.poster)}" muted loop playsinline preload="none"></video><span class="badge">${svg(P.play)}Video</span>`
       : it.src.map((s, k) => `<img src="${thumb(s)}" alt="" loading="lazy"${many ? ` class="fade${k === 0 ? ' on' : ''}"` : ''}${many && k === 0 ? ' style="position:relative"' : ''}>`).join('')
         + (many ? `<span class="badge">${svg(P.stack)}${it.src.length}</span>` : '');
-    return `<button class="it${it.kind === 'reel' ? ' reel' : ''}" type="button" data-c="${ci}" data-i="${ii}" aria-label="Lihat ${label}">${media}</button>`;
+    return `<button class="it${it.kind === 'reel' ? ' reel' : it.kind === 'web' ? ' web' : ''}" type="button" data-c="${ci}" data-i="${ii}" aria-label="Lihat ${label}">${media}${it.kind === 'web' ? `<span class="cap">${label}</span>` : ''}</button>`;
   };
   document.getElementById('cases').innerHTML = cases.map((c, ci) => `
     <article class="case rv" data-cat="${c.cat}" id="${c.id}">
@@ -538,12 +542,11 @@ footer img{height:24px;width:auto}
       <div class="body">
         <p>${esc(c.desc)}</p>
         <dl><dt>Fokus</dt><dd>${esc(c.focus)}</dd><dt>Tools</dt><dd>${c.tools.map(esc).join(', ')}</dd></dl>
+        ${c.links ? `<div class="golinks">${c.links.map(([t, u], k) => `<a class="btn${k ? '' : ' main'}" href="${u}" target="_blank" rel="noopener">${esc(t)} ${svg('<path d="M7 17 17 7M8 7h9v9"/>')}</a>`).join('')}</div>` : ''}
       </div>
       <div class="media">
-        ${c.web
-          ? `<div class="webcard">${c.web.map(([t, s]) => `<div><b>${esc(t)}</b><span>${esc(s)}</span></div>`).join('')}</div>`
-          : `<div class="strip${c.wide ? ' wide' : ''}" tabindex="0" aria-label="Galeri ${esc(c.title)}">${c.items.map((it, ii) => itemHTML(it, ci, ii)).join('')}</div>
-             <div class="arrows"><button type="button" data-dir="-1" aria-label="Geser kiri">${svg(P.left)}</button><button type="button" data-dir="1" aria-label="Geser kanan">${svg(P.right)}</button></div>`}
+        <div class="strip${c.wide ? ' wide' : ''}${c.screens ? ' screens' : ''}" tabindex="0" aria-label="Galeri ${esc(c.title)}">${c.items.map((it, ii) => itemHTML(it, ci, ii)).join('')}</div>
+             <div class="arrows"><button type="button" data-dir="-1" aria-label="Geser kiri">${svg(P.left)}</button><button type="button" data-dir="1" aria-label="Geser kanan">${svg(P.right)}</button></div>
       </div>
     </article>`).join('');
 
@@ -592,7 +595,7 @@ footer img{height:24px;width:auto}
 
   // Galleries slide by themselves, one gallery at a time, and wait while the user is using one
   const strips = [...document.querySelectorAll('.strip')], live = new Set();
-  const sio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? live.add(e.target) : live.delete(e.target)), {threshold: .35});
+  const sio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? (live.add(e.target), e.target.last = Date.now()) : live.delete(e.target)), {threshold: .35});
   strips.forEach(st => {
     sio.observe(st); st.idle = 0; st.last = 0;
     const hold = () => { st.idle = Date.now() + 6000; };
@@ -604,7 +607,7 @@ footer img{height:24px;width:auto}
   if (!reduce) setInterval(() => {
     if (document.hidden || dlg.open) return;
     const now = Date.now();
-    const ready = strips.filter(st => live.has(st) && !st.hover && now > st.idle && now - st.last > 3000 && st.scrollWidth > st.clientWidth + 4 && st.offsetParent);
+    const ready = strips.filter(st => live.has(st) && !st.hover && now > st.idle && now - st.last > (st.classList.contains('screens') ? 5000 : 3000) && st.scrollWidth > st.clientWidth + 4 && st.offsetParent);
     if (!ready.length) return;
     const st = ready[sturn++ % ready.length];
     const step = st.firstElementChild.getBoundingClientRect().width + 10;
@@ -632,7 +635,7 @@ footer img{height:24px;width:auto}
   const update = () => {
     const f = flat[pos]; if (!f) return;
     vCount.textContent = `${pos + 1} / ${flat.length}`;
-    if (f.it.url) { vLink.hidden = false; vLink.href = f.it.url; vLink.firstChild.textContent = f.it.url.includes('youtube') ? 'Buka video ' : 'Buka post '; }
+    if (f.it.url) { vLink.hidden = false; vLink.href = f.it.url; vLink.firstChild.textContent = f.it.kind === 'web' ? 'Buka halaman ' : f.it.url.includes('youtube') ? 'Buka video ' : 'Buka post '; }
     else vLink.hidden = true;
     vDots.querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i === pos));
     vPrev.disabled = pos === 0; vNext.disabled = pos === flat.length - 1;
