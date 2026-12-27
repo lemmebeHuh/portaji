@@ -191,7 +191,9 @@ dd{margin:0;font-weight:500}
 .it.web{aspect-ratio:auto;overflow:visible;border-radius:0;background:none;color:inherit}
 .it.web img{display:block;height:auto;aspect-ratio:16/10;border-radius:14px;box-shadow:0 0 0 1px var(--line);transition:opacity .25s}
 .it.web:hover img{transform:none;opacity:.88}
-.it.web .cap{display:block;margin-top:10px;font-size:13px;font-weight:500;color:var(--muted)}
+.it.capped{align-self:start;aspect-ratio:auto;overflow:visible;border-radius:0;background:none;color:inherit}
+.it.capped .pic{position:relative;display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--tile)}
+.it.web .cap,.it.capped .cap{display:block;margin-top:10px;font-size:13px;font-weight:500;line-height:1.35;color:var(--muted)}
 .golinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .golinks .btn{height:38px;padding:0 15px;font-size:13px}
 .it img,.it video{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .5s}
@@ -466,6 +468,7 @@ footer img{height:24px;width:auto}
   const ig = id => `https://www.instagram.com/lokerlaundryid/reel/${id}/`;
   const lf = id => `https://www.instagram.com/lukyfresh.id/p/${id}/`;
   const PK = 'https://kp-pangkalankomputer.vercel.app';
+  const TT = 'https://www.tiktok.com/@katakalla.id';
   const range = (dir, n) => Array.from({length: n}, (_, i) => `${W}lukyfresh/${dir}/${i + 1}.jpg`);
 
   const cases = [
@@ -475,6 +478,15 @@ footer img{height:24px;width:auto}
      links:[['Buka situs', PK], ['Coba lacak servis', PK + '/lacak/PK-CONTOH23']], screens:true,
      items:[['beranda','Beranda',''],['lacak','Lacak servis','/lacak/PK-CONTOH23'],['panel','Panel staf'],['layanan','Layanan','/layanan'],['mobile','Tampilan HP','']]
        .map(([f, title, path]) => ({kind:'web', title, src:[`${W}pkid/${f}.jpg`], url: path === undefined ? '' : PK + path}))},
+    {id:'katakalla', cat:'konten', title:'Media lari & gaya visualnya', client:'katakalla', logo:`${W}katakalla/logo.jpg`, year:'2026',
+     desc:'Media tentang lari di TikTok dan Instagram yang saya rintis dan arahkan, dari ide, naskah, sampai gaya visualnya. Ciri khasnya grunge tapi sederhana: satu warna rata bertekstur, huruf serif bertinta, goresan tangan, dan satu benda per layar.',
+     focus:'Creative direction, visual identity, content', tools:['Claude Code','Python','GSAP'],
+     links:[['Buka TikTok', TT]],
+     items:[
+       {kind:'video', title:'Rute lari jadi gambar', src:[`${W}katakalla/rute.mp4`], poster:`${W}katakalla/rute-poster.jpg`, focus:'50% 10%'},
+       ...[['dino','Warna rata bertekstur'],['upload','Foto jadi cetakan grunge'],['km1','Huruf serif bertinta'],['stopwatch','Satu benda per layar'],['data','Data dengan goresan tangan']]
+         .map(([f, title]) => ({title, src:[`${W}katakalla/${f}.jpg`]}))
+     ].map(it => ({...it, cap:true, url:TT}))},
     {id:'berani', cat:'konten', title:'Content creation & video', client:'Berani Laundry Support System', year:'2025',
      desc:'Merancang dan memproduksi materi visual serta video editing untuk konten digital dan promosi LOKERLAUNDRY ID, serta mengelola akun Instagram dan TikTok-nya.',
      focus:'Content creator, video editing, visual asset', tools:['CapCut','Canva'],
@@ -528,9 +540,10 @@ footer img{height:24px;width:auto}
     if (it.kind === 'yt') return `<a class="it yt" href="${it.url}" target="_blank" rel="noopener" aria-label="${label} di YouTube">
       <span class="fallback">${svg(P.play)}</span><img src="${it.src[0]}" alt="" loading="lazy" onerror="this.remove()"><span class="ytt">${label}</span></a>`;
     const media = it.kind === 'video'
-      ? `<video src="${it.src[0]}" poster="${thumb(it.poster)}" muted loop playsinline preload="none"></video><span class="badge">${svg(P.play)}Video</span>`
+      ? `<video src="${it.src[0]}" poster="${thumb(it.poster)}"${it.focus ? ` style="object-position:${it.focus}"` : ''} muted loop playsinline preload="none"></video><span class="badge">${svg(P.play)}Video</span>`
       : it.src.map((s, k) => `<img src="${thumb(s)}" alt="" loading="lazy"${many ? ` class="fade${k === 0 ? ' on' : ''}"` : ''}${many && k === 0 ? ' style="position:relative"' : ''}>`).join('')
         + (many ? `<span class="badge">${svg(P.stack)}${it.src.length}</span>` : '');
+    if (it.cap) return `<button class="it capped" type="button" data-c="${ci}" data-i="${ii}" aria-label="Lihat ${label}"><span class="pic">${media}</span><span class="cap">${label}</span></button>`;
     return `<button class="it${it.kind === 'reel' ? ' reel' : it.kind === 'web' ? ' web' : ''}" type="button" data-c="${ci}" data-i="${ii}" aria-label="Lihat ${label}">${media}${it.kind === 'web' ? `<span class="cap">${label}</span>` : ''}</button>`;
   };
   document.getElementById('cases').innerHTML = cases.map((c, ci) => `
@@ -635,7 +648,7 @@ footer img{height:24px;width:auto}
   const update = () => {
     const f = flat[pos]; if (!f) return;
     vCount.textContent = `${pos + 1} / ${flat.length}`;
-    if (f.it.url) { vLink.hidden = false; vLink.href = f.it.url; vLink.firstChild.textContent = f.it.kind === 'web' ? 'Buka halaman ' : f.it.url.includes('youtube') ? 'Buka video ' : 'Buka post '; }
+    if (f.it.url) { vLink.hidden = false; vLink.href = f.it.url; vLink.firstChild.textContent = f.it.kind === 'web' ? 'Buka halaman ' : f.it.url.includes('youtube') ? 'Buka video ' : f.it.url === TT ? 'Buka TikTok ' : 'Buka post '; }
     else vLink.hidden = true;
     vDots.querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i === pos));
     vPrev.disabled = pos === 0; vNext.disabled = pos === flat.length - 1;
