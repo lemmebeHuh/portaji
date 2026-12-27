@@ -478,15 +478,6 @@ footer img{height:24px;width:auto}
      links:[['Buka situs', PK], ['Coba lacak servis', PK + '/lacak/PK-CONTOH23']], screens:true,
      items:[['beranda','Beranda',''],['lacak','Lacak servis','/lacak/PK-CONTOH23'],['panel','Panel staf'],['layanan','Layanan','/layanan'],['mobile','Tampilan HP','']]
        .map(([f, title, path]) => ({kind:'web', title, src:[`${W}pkid/${f}.jpg`], url: path === undefined ? '' : PK + path}))},
-    {id:'katakalla', cat:'konten', title:'Media lari & gaya visualnya', client:'katakalla', logo:`${W}katakalla/logo.jpg`, year:'2026',
-     desc:'Media tentang lari di TikTok dan Instagram yang saya rintis dan arahkan, dari ide, naskah, sampai gaya visualnya. Ciri khasnya grunge tapi sederhana: satu warna rata bertekstur, huruf serif bertinta, goresan tangan, dan satu benda per layar.',
-     focus:'Creative direction, visual identity, content', tools:['Claude Code','Python','GSAP'],
-     links:[['Buka TikTok', TT]],
-     items:[
-       {kind:'video', title:'Rute lari jadi gambar', src:[`${W}katakalla/rute.mp4`], poster:`${W}katakalla/rute-poster.jpg`, focus:'50% 10%'},
-       ...[['dino','Warna rata bertekstur'],['upload','Foto jadi cetakan grunge'],['km1','Huruf serif bertinta'],['stopwatch','Satu benda per layar'],['data','Data dengan goresan tangan']]
-         .map(([f, title]) => ({title, src:[`${W}katakalla/${f}.jpg`]}))
-     ].map(it => ({...it, cap:true, url:TT}))},
     {id:'berani', cat:'konten', title:'Content creation & video', client:'Berani Laundry Support System', year:'2025',
      desc:'Merancang dan memproduksi materi visual serta video editing untuk konten digital dan promosi LOKERLAUNDRY ID, serta mengelola akun Instagram dan TikTok-nya.',
      focus:'Content creator, video editing, visual asset', tools:['CapCut','Canva'],
@@ -512,9 +503,15 @@ footer img{height:24px;width:auto}
      items:[['kAj4HTN6Dug','Jenis-jenis E-Commerce (B2B, B2C, C2C, C2B)'],['5aWfy-8EXRY','Komputer Generasi Kedua'],['5TH1MNS3hJE','Behind The Scene: The Lonely Soul'],['Sr-MO8FX9D4','Meteor | Instrument Cover'],['Yco7jczxj_Q','Doraemon Song (Indonesian ver.) | Cover'],['axGEwlKJ1IE','FilmProject: Canda untuk Cinta'],['fYWEEJHdz1o','FilmProject: The Lonely Soul'],['q_0O0lq3dWQ','WartaProject: Viralna Game Cacing'],['wM7NZPF2oAk','Making Money??'],['Letllb2NuFY','PODJI #38: Solusi tanpa Polusi'],['dL-aE9iplmU','Peranan Sistem Informasi Akuntansi']]
        .map(([v, t]) => ({kind:'yt', title:t, src:[`https://img.youtube.com/vi/${v}/hqdefault.jpg`], url:`https://www.youtube.com/watch?v=${v}`}))},
     {id:'visual', cat:'visual', title:'Visual & artwork', client:'Personal', year:'',
-     desc:'Eksplorasi poster, cover, dan ilustrasi personal. Graphic design dan illustration.',
-     focus:'Graphic design, illustration', tools:['Photoshop'],
-     items:['life','peace','runajai','redsa','coverAlbum','aaa','haveagooday'].map(n => ({src:[`${W}web/${n}.jpg`]}))}
+     desc:'Eksplorasi poster, cover, dan ilustrasi personal. Graphic design dan illustration. Termasuk katakalla, media tentang lari yang saya rintis dan arahkan, dengan ciri khas grunge yang sederhana: warna rata bertekstur, huruf serif bertinta, dan satu benda per layar.',
+     focus:'Graphic design, illustration, creative direction', tools:['Photoshop','Claude Code'],
+     links:[['TikTok katakalla', TT]],
+     items:[
+       {kind:'video', title:'Rute lari jadi gambar', src:[`${W}katakalla/rute.mp4`], poster:`${W}katakalla/rute-poster.jpg`, focus:'50% 10%', cap:true, url:TT},
+       ...[['dino','Warna rata bertekstur'],['upload','Foto jadi cetakan grunge'],['km1','Huruf serif bertinta'],['stopwatch','Satu benda per layar'],['data','Data dengan goresan tangan']]
+         .map(([f, title]) => ({title, src:[`${W}katakalla/${f}.jpg`], cap:true, url:TT})),
+       ...['life','peace','runajai','redsa','coverAlbum','aaa','haveagooday'].map(n => ({src:[`${W}web/${n}.jpg`]}))
+     ]}
   ];
   const cats = [['all','Semua'],['web','Web'],['konten','Konten'],['video','Video'],['visual','Visual']];
 
