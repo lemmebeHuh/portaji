@@ -185,15 +185,23 @@ dd{margin:0;font-weight:500}
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:var(--col,clamp(150px,19vw,210px));gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 2px;padding:2px 2px 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior-x:contain}
 .strip.screens{--col:clamp(300px,38vw,520px)}
 .strip.wide{--col:clamp(220px,28vw,300px)}
+.strip.decks{--col:calc((100% - 10px)/2)}
 .it{position:relative;scroll-snap-align:start;aspect-ratio:var(--r,4/5);border-radius:14px;overflow:hidden;background:var(--tile);border:0;padding:0;cursor:pointer;text-align:left}
 .it.reel{--r:9/16}
 .it.yt{--r:16/9}
 .it.web{aspect-ratio:auto;overflow:visible;border-radius:0;background:none;color:inherit}
 .it.web img{display:block;height:auto;aspect-ratio:16/10;border-radius:14px;box-shadow:0 0 0 1px var(--line);transition:opacity .25s}
 .it.web:hover img{transform:none;opacity:.88}
-.it.capped{align-self:start;aspect-ratio:auto;overflow:visible;border-radius:0;background:none;color:inherit}
-.it.capped .pic{position:relative;display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--tile)}
-.it.web .cap,.it.capped .cap{display:block;margin-top:10px;font-size:13px;font-weight:500;line-height:1.35;color:var(--muted)}
+.it.web .cap{display:block;margin-top:10px;font-size:13px;font-weight:500;color:var(--muted)}
+.it.deck{align-self:start;aspect-ratio:auto;overflow:visible;border-radius:0;background:none;color:inherit}
+.it.deck .pic{display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--tile);box-shadow:0 0 0 1px var(--line)}
+.it.deck .track{display:flex;height:100%;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.it.deck .track img{flex:0 0 100%;transition:none}
+.it.deck:hover img,.it.deck:hover video{transform:none}
+.it.deck .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-size:13px;font-weight:500;line-height:1.35;color:var(--muted)}
+.pips{flex:none;display:flex;gap:4px}
+.pips i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3;transition:opacity .3s}
+.pips i.on{opacity:1}
 .golinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .golinks .btn{height:38px;padding:0 15px;font-size:13px}
 .it img,.it video{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .5s}
@@ -295,6 +303,7 @@ footer img{height:24px;width:auto}
 @media (max-width:860px){
   .case{grid-template-columns:1fr;grid-template-areas:'top' 'media' 'body';grid-template-rows:auto;padding:28px 0;gap:14px}
   .arrows{display:none}
+  .strip.decks + .arrows{display:flex}
   .cv{grid-template-columns:1fr}
   .list{grid-template-columns:1fr}
 }
@@ -316,6 +325,7 @@ footer img{height:24px;width:auto}
   .strip{--col:38vw;margin:0 calc(-1 * clamp(18px,4vw,40px));padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px);scroll-padding:0 clamp(18px,4vw,40px)}
   .strip.wide{--col:62vw}
   .strip.screens{--col:82vw}
+  .strip.decks{--col:calc((100% - 10px)/2);margin:0;padding:2px 0 10px;scroll-padding:0}
   .it{border-radius:12px}
   .row{padding:12px;gap:12px}
   .ico{width:38px;height:38px;border-radius:11px}
@@ -325,6 +335,9 @@ footer img{height:24px;width:auto}
   .eye{width:34px;height:46px}.pupil{width:14px;height:19px}
   .vw{padding:8px}
   .slides>*{height:min(70svh,640px)}
+}
+@media (max-width:560px){
+  .strip.decks{--col:100%}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -478,6 +491,15 @@ footer img{height:24px;width:auto}
      links:[['Buka situs', PK], ['Coba lacak servis', PK + '/lacak/PK-CONTOH23']], screens:true,
      items:[['beranda','Beranda',''],['lacak','Lacak servis','/lacak/PK-CONTOH23'],['panel','Panel staf'],['layanan','Layanan','/layanan'],['mobile','Tampilan HP','']]
        .map(([f, title, path]) => ({kind:'web', title, src:[`${W}pkid/${f}.jpg`], url: path === undefined ? '' : PK + path}))},
+    {id:'katakalla', cat:'konten', title:'Media lari & gaya visualnya', client:'katakalla', logo:`${W}katakalla/logo.webp`, year:'2026',
+     desc:'Media tentang lari di TikTok dan Instagram yang saya rintis dan arahkan, dari ide, naskah, sampai gaya visualnya. Ciri khasnya grunge tapi sederhana: warna rata bertekstur, huruf serif bertinta, dan goresan tangan.',
+     focus:'Creative direction, visual identity, content', tools:['Claude Code','Python','GSAP'],
+     links:[['Buka TikTok', TT]], decks:true,
+     items:[
+       {kind:'video', title:'Rute lari jadi gambar', src:[`${W}katakalla/rute.mp4`], poster:`${W}katakalla/rute-poster.webp`, url:TT},
+       ...[['dino','Ada dino di Bandung'],['lambat','Kamu lambat? Kata siapa?'],['angka','Lari terakhir tahun ini, berapa km?']]
+         .map(([d, title]) => ({title, src:Array.from({length:6}, (_, i) => `${W}katakalla/${d}/${i + 1}.webp`), url:TT}))
+     ]},
     {id:'berani', cat:'konten', title:'Content creation & video', client:'Berani Laundry Support System', year:'2025',
      desc:'Merancang dan memproduksi materi visual serta video editing untuk konten digital dan promosi LOKERLAUNDRY ID, serta mengelola akun Instagram dan TikTok-nya.',
      focus:'Content creator, video editing, visual asset', tools:['CapCut','Canva'],
@@ -503,15 +525,9 @@ footer img{height:24px;width:auto}
      items:[['kAj4HTN6Dug','Jenis-jenis E-Commerce (B2B, B2C, C2C, C2B)'],['5aWfy-8EXRY','Komputer Generasi Kedua'],['5TH1MNS3hJE','Behind The Scene: The Lonely Soul'],['Sr-MO8FX9D4','Meteor | Instrument Cover'],['Yco7jczxj_Q','Doraemon Song (Indonesian ver.) | Cover'],['axGEwlKJ1IE','FilmProject: Canda untuk Cinta'],['fYWEEJHdz1o','FilmProject: The Lonely Soul'],['q_0O0lq3dWQ','WartaProject: Viralna Game Cacing'],['wM7NZPF2oAk','Making Money??'],['Letllb2NuFY','PODJI #38: Solusi tanpa Polusi'],['dL-aE9iplmU','Peranan Sistem Informasi Akuntansi']]
        .map(([v, t]) => ({kind:'yt', title:t, src:[`https://img.youtube.com/vi/${v}/hqdefault.jpg`], url:`https://www.youtube.com/watch?v=${v}`}))},
     {id:'visual', cat:'visual', title:'Visual & artwork', client:'Personal', year:'',
-     desc:'Eksplorasi poster, cover, dan ilustrasi personal. Graphic design dan illustration. Termasuk katakalla, media tentang lari yang saya rintis dan arahkan, dengan ciri khas grunge yang sederhana: warna rata bertekstur, huruf serif bertinta, dan satu benda per layar.',
-     focus:'Graphic design, illustration, creative direction', tools:['Photoshop','Claude Code'],
-     links:[['TikTok katakalla', TT]],
-     items:[
-       {kind:'video', title:'Rute lari jadi gambar', src:[`${W}katakalla/rute.mp4`], poster:`${W}katakalla/rute-poster.jpg`, focus:'50% 10%', cap:true, url:TT},
-       ...[['dino','Warna rata bertekstur'],['upload','Foto jadi cetakan grunge'],['km1','Huruf serif bertinta'],['stopwatch','Satu benda per layar'],['data','Data dengan goresan tangan']]
-         .map(([f, title]) => ({title, src:[`${W}katakalla/${f}.jpg`], cap:true, url:TT})),
-       ...['life','peace','runajai','redsa','coverAlbum','aaa','haveagooday'].map(n => ({src:[`${W}web/${n}.jpg`]}))
-     ]}
+     desc:'Eksplorasi poster, cover, dan ilustrasi personal. Graphic design dan illustration.',
+     focus:'Graphic design, illustration', tools:['Photoshop'],
+     items:['life','peace','runajai','redsa','coverAlbum','aaa','haveagooday'].map(n => ({src:[`${W}web/${n}.jpg`]}))}
   ];
   const cats = [['all','Semua'],['web','Web'],['konten','Konten'],['video','Video'],['visual','Visual']];
 
@@ -536,11 +552,15 @@ footer img{height:24px;width:auto}
     const label = esc(it.title || `${cases[ci].title} ${ii + 1}`);
     if (it.kind === 'yt') return `<a class="it yt" href="${it.url}" target="_blank" rel="noopener" aria-label="${label} di YouTube">
       <span class="fallback">${svg(P.play)}</span><img src="${it.src[0]}" alt="" loading="lazy" onerror="this.remove()"><span class="ytt">${label}</span></a>`;
+    if (cases[ci].decks) return `<button class="it deck" type="button" data-c="${ci}" data-i="${ii}" aria-label="Lihat ${label}">
+      <span class="pic">${it.kind === 'video'
+        ? `<video src="${it.src[0]}" poster="${it.poster}" muted loop playsinline preload="none"></video>`
+        : `<span class="track">${[...it.src, it.src[0]].map((s, k) => `<img ${k ? 'data-src' : 'src'}="${s}" alt="" loading="lazy" width="900" height="1125">`).join('')}</span>`}</span>
+      <span class="cap">${label}${many ? `<span class="pips">${it.src.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</span></button>`;
     const media = it.kind === 'video'
-      ? `<video src="${it.src[0]}" poster="${thumb(it.poster)}"${it.focus ? ` style="object-position:${it.focus}"` : ''} muted loop playsinline preload="none"></video><span class="badge">${svg(P.play)}Video</span>`
+      ? `<video src="${it.src[0]}" poster="${thumb(it.poster)}" muted loop playsinline preload="none"></video><span class="badge">${svg(P.play)}Video</span>`
       : it.src.map((s, k) => `<img src="${thumb(s)}" alt="" loading="lazy"${many ? ` class="fade${k === 0 ? ' on' : ''}"` : ''}${many && k === 0 ? ' style="position:relative"' : ''}>`).join('')
         + (many ? `<span class="badge">${svg(P.stack)}${it.src.length}</span>` : '');
-    if (it.cap) return `<button class="it capped" type="button" data-c="${ci}" data-i="${ii}" aria-label="Lihat ${label}"><span class="pic">${media}</span><span class="cap">${label}</span></button>`;
     return `<button class="it${it.kind === 'reel' ? ' reel' : it.kind === 'web' ? ' web' : ''}" type="button" data-c="${ci}" data-i="${ii}" aria-label="Lihat ${label}">${media}${it.kind === 'web' ? `<span class="cap">${label}</span>` : ''}</button>`;
   };
   document.getElementById('cases').innerHTML = cases.map((c, ci) => `
@@ -555,7 +575,7 @@ footer img{height:24px;width:auto}
         ${c.links ? `<div class="golinks">${c.links.map(([t, u], k) => `<a class="btn${k ? '' : ' main'}" href="${u}" target="_blank" rel="noopener">${esc(t)} ${svg('<path d="M7 17 17 7M8 7h9v9"/>')}</a>`).join('')}</div>` : ''}
       </div>
       <div class="media">
-        <div class="strip${c.wide ? ' wide' : ''}${c.screens ? ' screens' : ''}" tabindex="0" aria-label="Galeri ${esc(c.title)}">${c.items.map((it, ii) => itemHTML(it, ci, ii)).join('')}</div>
+        <div class="strip${c.wide ? ' wide' : ''}${c.screens ? ' screens' : ''}${c.decks ? ' decks' : ''}" tabindex="0" aria-label="Galeri ${esc(c.title)}">${c.items.map((it, ii) => itemHTML(it, ci, ii)).join('')}</div>
              <div class="arrows"><button type="button" data-dir="-1" aria-label="Geser kiri">${svg(P.left)}</button><button type="button" data-dir="1" aria-label="Geser kanan">${svg(P.right)}</button></div>
       </div>
     </article>`).join('');
@@ -603,6 +623,32 @@ footer img{height:24px;width:auto}
     imgs[i].classList.remove('on'); imgs[(i + 1) % imgs.length].classList.add('on');
   }, 1100);
 
+  // Decks: each carousel pages through its own slides while on screen. The last image is a copy of the first, so the loop is seamless.
+  const decks = [...document.querySelectorAll('.it.deck')].filter(el => el.querySelector('.track')).map(el => ({
+    el, track: el.querySelector('.track'), imgs: [...el.querySelectorAll('.track img')], pips: [...el.querySelectorAll('.pips i')], i: 0
+  }));
+  const loadSlide = im => { if (im?.dataset.src) { im.loading = 'eager'; im.src = im.dataset.src; delete im.dataset.src; } };
+  const page = d => {
+    const next = d.imgs[d.i + 1];
+    if (next.dataset.src || !next.complete) { loadSlide(next); return; }
+    d.i++;
+    d.track.style.transition = '';
+    d.track.style.transform = `translateX(${-100 * d.i}%)`;
+    d.pips.forEach((p, k) => p.classList.toggle('on', k === d.i % d.pips.length));
+    loadSlide(d.imgs[d.i + 1]);
+    if (d.i === d.imgs.length - 1) setTimeout(() => { d.track.style.transition = 'none'; d.track.style.transform = ''; d.i = 0; }, 900);
+  };
+  decks.forEach(d => {
+    d.el.addEventListener('pointerenter', e => { d.hover = e.pointerType === 'mouse'; });
+    d.el.addEventListener('pointerleave', () => { d.hover = false; });
+  });
+  let dturn = 0;
+  if (!reduce) setInterval(() => {
+    if (document.hidden || dlg.open) return;
+    dturn++;
+    decks.forEach((d, k) => { if (visible.has(d.el) && dturn % 2 === k % 2 && !d.hover) page(d); });
+  }, 1300);
+
   // Galleries slide by themselves, one gallery at a time, and wait while the user is using one
   const strips = [...document.querySelectorAll('.strip')], live = new Set();
   const sio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? (live.add(e.target), e.target.last = Date.now()) : live.delete(e.target)), {threshold: .35});
@@ -613,11 +659,14 @@ footer img{height:24px;width:auto}
     st.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') st.hover = true; });
     st.addEventListener('pointerleave', () => { st.hover = false; hold(); });
   });
+  // Decks stay until their slides have played once; on phones the first card is a 9 second video
+  const dwell = st => !st.classList.contains('decks') ? (st.classList.contains('screens') ? 5000 : 3000)
+    : st.scrollLeft < 4 && st.clientWidth < st.firstElementChild.offsetWidth * 1.5 ? 9000 : 17000;
   let sturn = 0;
   if (!reduce) setInterval(() => {
     if (document.hidden || dlg.open) return;
     const now = Date.now();
-    const ready = strips.filter(st => live.has(st) && !st.hover && now > st.idle && now - st.last > (st.classList.contains('screens') ? 5000 : 3000) && st.scrollWidth > st.clientWidth + 4 && st.offsetParent);
+    const ready = strips.filter(st => live.has(st) && !st.hover && now > st.idle && now - st.last > dwell(st) && st.scrollWidth > st.clientWidth + 4 && st.offsetParent);
     if (!ready.length) return;
     const st = ready[sturn++ % ready.length];
     const step = st.firstElementChild.getBoundingClientRect().width + 10;
@@ -636,7 +685,7 @@ footer img{height:24px;width:auto}
     flat = c.items.flatMap((it, k) => it.kind === 'yt' ? [] : it.src.map((s, j) => ({s, it, k, j, n: it.src.length})));
     pos = flat.findIndex(f => f.k === ii);
     vTitle.textContent = c.title;
-    vSlides.innerHTML = flat.map(f => `<div>${f.it.kind === 'video' ? `<video src="${f.s}" poster="${f.it.poster}" controls muted loop playsinline></video>` : `<img src="${f.s}" alt="">`}</div>`).join('');
+    vSlides.innerHTML = flat.map(f => `<div>${f.it.kind === 'video' ? `<video src="${f.s}" poster="${f.it.poster}" controls muted loop playsinline></video>` : `<img src="${f.s}" alt="" loading="lazy">`}</div>`).join('');
     vDots.innerHTML = flat.length <= 24 ? flat.map(() => '<i></i>').join('') : '';
     dlg.showModal();
     vSlides.scrollTo({left: pos * vSlides.clientWidth});
